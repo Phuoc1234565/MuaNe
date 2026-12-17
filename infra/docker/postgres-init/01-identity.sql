@@ -1,0 +1,7 @@
+\set ON_ERROR_STOP on
+\getenv identity_password IDENTITY_DB_PASSWORD
+CREATE ROLE identity_user LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'identity_password';
+REVOKE CONNECT ON DATABASE postgres, template1 FROM PUBLIC;
+CREATE DATABASE identity_db OWNER identity_user;
+REVOKE ALL ON DATABASE identity_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE identity_db TO identity_user;

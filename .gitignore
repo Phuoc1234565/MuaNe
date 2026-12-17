@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.pnpm-store/
+01-Giao-dien/
+02-San-pham/
+03-Tham-khao/
+*.zip
+/MuaNe(1).md
+/Xem-anh.html
