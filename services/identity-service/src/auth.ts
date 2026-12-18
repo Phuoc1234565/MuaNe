@@ -22,6 +22,16 @@ export class AuthService {
 
   constructor(private readonly db: Database) {}
 
+  async grantSeller(ownerId: string) {
+    const result = await this.db.pool.query(
+      "UPDATE users SET role='seller' WHERE id=$1 AND is_active AND role='buyer' RETURNING id", [ownerId]);
+    if (!result.rowCount && !(await this.db.pool.query(
+      "SELECT 1 FROM users WHERE id=$1 AND is_active AND role='seller'", [ownerId])).rowCount) {
+      throw new ConflictException('Không thể cấp quyền người bán.');
+    }
+    return { ownerId, role: 'seller' };
+  }
+
   async register(input: Register) {
     const passwordHash = await hash(input.password, 12);
     const result = await this.db.pool.query(
@@ -55,6 +65,12 @@ export class AuthService {
       if (!result.rowCount) throw new UnauthorizedException();
       return this.issue(client, result.rows[0]);
     });
+  }
+
+  async logout(token: string) {
+    await this.db.pool.query(
+      'UPDATE refresh_tokens SET revoked_at=now() WHERE token_hash=$1 AND revoked_at IS NULL', [digest(token)]);
+    return { ok: true };
   }
 
   private async issue(client: PoolClient, { sub, role }: Principal) {

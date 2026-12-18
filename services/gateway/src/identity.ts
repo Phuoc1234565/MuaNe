@@ -26,6 +26,10 @@ export class IdentityClient {
     return this.post('refresh', { refreshToken }, id).then(data => tokens.parse(data));
   }
 
+  logout(refreshToken: string, id: string) {
+    return this.post('logout', { refreshToken }, id);
+  }
+
   private async post(action: string, input: unknown, id: string): Promise<unknown> {
     const res = await fetch(this.url + '/auth/' + action, {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),

@@ -10,7 +10,10 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "build": "turbo run build",
-    "migrate": "node --env-file=.env services/identity-service/dist/migrate.js",
+    "migrate": "node --env-file=.env scripts/migrate.mjs",
+    "seed": "node --env-file=.env scripts/seed.mjs",
+    "seller": "node --env-file=.env scripts/seller.mjs",
+    "integration": "node --env-file=.env scripts/integration.mjs",
     "start": "node --env-file=.env scripts/start.mjs",
     "smoke": "node --env-file=.env scripts/smoke.mjs",
     "infra": "docker compose --env-file .env -f infra/docker/docker-compose.yml"

@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { pathToFileURL } from 'node:url';
 
 function launch(service, variables, output) {
-  const keys = ['SYSTEMROOT', 'PATH', 'IDENTITY_PORT', 'INTERNAL_KEY', ...variables];
+  const keys = ['SYSTEMROOT', 'PATH', 'INTERNAL_KEY', 'JWT_PUBLIC_KEY', ...variables];
   const env = Object.fromEntries(keys.map(key => [key, process.env[key]]));
   const child = spawn(process.execPath, ['services/' + service + '/dist/main.js'], {
     env, stdio: ['ignore', output ? 'pipe' : 'inherit', output ? 'pipe' : 'inherit']
@@ -18,10 +18,18 @@ function launch(service, variables, output) {
 export function start(output) {
   const children = [
     launch('identity-service', [
-      'JWT_PRIVATE_KEY', 'POSTGRES_PORT', 'IDENTITY_DB_PASSWORD', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD'
+      'IDENTITY_PORT', 'JWT_PRIVATE_KEY', 'POSTGRES_PORT', 'IDENTITY_DB_PASSWORD', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD'
+    ], output),
+    launch('shop-service', [
+      'SHOP_PORT', 'IDENTITY_PORT', 'POSTGRES_PORT', 'SHOP_DB_PASSWORD', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD'
+    ], output),
+    launch('catalog-service', [
+      'CATALOG_PORT', 'SHOP_PORT', 'POSTGRES_PORT', 'CATALOG_DB_PASSWORD', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD',
+      'MINIO_PORT', 'MINIO_ACCESS_KEY', 'MINIO_SECRET_KEY', 'MINIO_BUCKET'
     ], output),
     launch('gateway', [
-      'GATEWAY_PORT', 'JWT_PUBLIC_KEY', 'REDIS_PORT', 'REDIS_PASSWORD', 'COOKIE_SECURE'
+      'GATEWAY_PORT', 'IDENTITY_PORT', 'SHOP_PORT', 'CATALOG_PORT', 'SELLER_PORT',
+      'REDIS_PORT', 'REDIS_PASSWORD', 'COOKIE_SECURE'
     ], output)
   ];
   let closing = false;

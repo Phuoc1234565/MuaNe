@@ -1,0 +1,30 @@
+{
+  "name": "@muane/web-seller",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "next build --webpack",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "start": "next start --hostname 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@muane/contracts": "workspace:*",
+    "@radix-ui/react-slot": "^1.2.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.562.0",
+    "next": "^16.1.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.1.18",
+    "typescript": "~5.9.3"
+  }
+}

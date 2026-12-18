@@ -1,27 +1,21 @@
-import { timingSafeEqual } from 'node:crypto';
 import {
-  Body, CanActivate, Controller, ExecutionContext, HttpCode, Injectable, Post, UseGuards
+  Body, Controller, HttpCode, Post, UseGuards
 } from '@nestjs/common';
-import type { Request } from 'express';
-import { register, login, refresh } from '@muane/contracts';
-import { dto, required } from '@muane/nest-common';
+import { register, login, refresh, grantSeller } from '@muane/contracts';
+import { dto, InternalGuard, JwtGuard, Roles, RolesGuard } from '@muane/nest-common';
 import { AuthService } from './auth';
-
-@Injectable()
-export class InternalGuard implements CanActivate {
-  private readonly expected = Buffer.from(required('INTERNAL_KEY'));
-
-  canActivate(ctx: ExecutionContext) {
-    const req = ctx.switchToHttp().getRequest<Request>();
-    const key = Buffer.from(req.get('x-internal-key') ?? '');
-    return key.length === this.expected.length && timingSafeEqual(key, this.expected);
-  }
-}
 
 @Controller('auth')
 @UseGuards(InternalGuard)
 export class InternalController {
   constructor(private readonly auth: AuthService) {}
+
+  @Post('grant-seller')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles('admin')
+  grant(@Body() body: unknown) {
+    return this.auth.grantSeller(dto(grantSeller, body).ownerId);
+  }
 
   @Post('register')
   register(@Body() body: unknown) {
@@ -38,5 +32,10 @@ export class InternalController {
   @HttpCode(200)
   refresh(@Body() body: unknown) {
     return this.auth.rotate(dto(refresh, body).refreshToken);
+  }
+
+  @Post('logout')
+  logout(@Body() body: unknown) {
+    return this.auth.logout(dto(refresh, body).refreshToken);
   }
 }

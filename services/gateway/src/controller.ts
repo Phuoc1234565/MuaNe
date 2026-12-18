@@ -42,6 +42,15 @@ export class GatewayController {
     return setSession(res, session);
   }
 
+  @Post('auth/refresh/logout')
+  @HttpCode(200)
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const parsed = refresh.safeParse({ refreshToken: parse(req.headers.cookie ?? '').muane_refresh });
+    if (parsed.success) await this.identity.logout(parsed.data.refreshToken, String(res.getHeader('x-request-id')));
+    res.clearCookie('muane_refresh', { path: '/auth/refresh' });
+    return { ok: true };
+  }
+
   @UseGuards(JwtGuard)
   @Get('me')
   me(@CurrentUser() user: Principal) { return user; }

@@ -5,15 +5,19 @@ import { CHECKS, HealthController, configureHttp, JwtGuard, required, RolesGuard
 import { GatewayController } from './controller';
 import { IdentityClient } from './identity';
 import { LoginLimit } from './login-limit';
+import { CommerceController } from './commerce';
+import { internal } from '@muane/nest-common';
 
 @Module({
-  controllers: [HealthController, GatewayController],
+  controllers: [HealthController, GatewayController, CommerceController],
   providers: [
     IdentityClient, LoginLimit, JwtGuard, RolesGuard,
     {
       provide: CHECKS, inject: [IdentityClient, LoginLimit],
       useFactory: (identity: IdentityClient, limiter: LoginLimit) => ({
-        identity: () => identity.probe(), redis: () => limiter.probe()
+        identity: () => identity.probe(), redis: () => limiter.probe(),
+        shop: () => internal('SHOP_PORT', '/ready', '').then(r => r.json()),
+        catalog: () => internal('CATALOG_PORT', '/ready', '').then(r => r.json())
       })
     }
   ]
@@ -23,6 +27,7 @@ class GatewayModule {}
 async function main() {
   const app = await NestFactory.create(GatewayModule, { logger: false });
   configureHttp(app, 'gateway');
+  app.enableCors({ origin: 'http://127.0.0.1:' + Number(required('SELLER_PORT')), credentials: true });
   await app.listen(Number(required('GATEWAY_PORT')), '127.0.0.1');
 }
 

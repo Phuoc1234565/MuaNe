@@ -21,6 +21,7 @@
     "cookie": "^1.1.1"
   },
   "devDependencies": {
+    "@types/multer": "^2.0.0",
     "@types/express": "^5.0.6"
   }
 }

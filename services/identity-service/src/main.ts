@@ -4,12 +4,13 @@ import { NestFactory } from '@nestjs/core';
 import { CHECKS, HealthController, checkBroker, configureHttp, required } from '@muane/nest-common';
 import { AuthService } from './auth';
 import { Database } from './database';
-import { InternalController, InternalGuard } from './internal';
+import { InternalController } from './internal';
+import { InternalGuard, JwtGuard, RolesGuard } from '@muane/nest-common';
 
 @Module({
   controllers: [HealthController, InternalController],
   providers: [
-    AuthService, InternalGuard, Database,
+    AuthService, InternalGuard, JwtGuard, RolesGuard, Database,
     {
       provide: CHECKS, inject: [Database],
       useFactory: (db: Database) => ({

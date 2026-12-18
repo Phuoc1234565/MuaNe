@@ -13,3 +13,6 @@ coverage/
 *.zip
 /MuaNe(1).md
 /Xem-anh.html
+.next/
+*.tsbuildinfo
+next-env.d.ts
