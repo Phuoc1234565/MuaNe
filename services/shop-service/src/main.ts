@@ -5,10 +5,10 @@ import {
   CHECKS, HealthController, checkBroker, configureHttp, required, ServiceDatabase,
   InternalGuard, JwtGuard, RolesGuard
 } from '@muane/nest-common';
-import { Shops } from './shops';
+import { PublicShops, Shops } from './shops';
 
 @Module({
-  controllers: [HealthController, Shops],
+  controllers: [HealthController, Shops, PublicShops],
   providers: [
     InternalGuard, JwtGuard, RolesGuard,
     { provide: ServiceDatabase, useFactory: () => new ServiceDatabase('shop') },

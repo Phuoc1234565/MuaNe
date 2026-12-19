@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="969" viewBox="0 0 1520 969" role="img" aria-labelledby="title desc">
+<title id="title">Chức năng theo vai trò</title>
+<desc id="desc">Khách và người mua dùng cùng API công khai. Quản lý sản phẩm và duyệt shop cần JWT.</desc>
+<defs>
+<marker id="a162f4a" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#162f4a"/></marker>
+<marker id="a455f78" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#455f78"/></marker>
+<marker id="a174c89" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#174c89"/></marker>
+<marker id="a046658" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#046658"/></marker>
+<marker id="a86500d" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#86500d"/></marker>
+<marker id="aa1301b" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a1301b"/></marker>
+<marker id="a6442a0" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6442a0"/></marker>
+<marker id="affffff" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffffff"/></marker>
+</defs>
+<rect x="0" y="0" width="1520" height="969" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<g id="tieu-de">
+<rect x="40" y="31" width="73" height="65" rx="12" fill="#162f4a" stroke="none" stroke-width="0"/>
+<text x="76" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff">02</text>
+<text x="137" y="56" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#162f4a">Chức năng theo vai trò</text>
+<text x="138" y="90" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#455f78">Khách và người mua dùng cùng API công khai. Quản lý sản phẩm và duyệt shop cần JWT.</text>
+<text x="1480" y="57" text-anchor="end" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#046658">MuaNè   /   GĐ3</text>
+<path d="M40 119 L1480 119" stroke="#b7c7d5" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="52" y="159" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#455f78">VAI TRÒ</text>
+<text x="366" y="159" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#455f78">CHỨC NĂNG</text>
+<text x="932" y="159" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#455f78">ĐIỂM VÀO VÀ ĐIỀU KIỆN</text>
+<g id="khach-va-nguoi-mua">
+<rect x="335" y="179" width="1145" height="243" rx="13" fill="#f6fbfa" stroke="#a5d5c9" stroke-width="1.5"/>
+<circle cx="169" cy="227" r="18" fill="#046658"/>
+<path d="M169 253 v47 m-32 -29 h64 m-32 29 l-26 29 m26 -29 l26 29" stroke="#046658" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="169" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#046658">Khách / người mua</text>
+<text x="169" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">Không cần đăng nhập</text>
+<path d="M210 270 L303 270" stroke="#046658" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303 242 L303 356" stroke="#046658" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303 242 L392 242" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a046658)"/>
+<path d="M303 356 L392 356" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a046658)"/>
+<ellipse cx="621" cy="242" rx="227.5" ry="43" stroke="#65b2a6" stroke-width="2" fill="#e3f6f1"/>
+<text x="621" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#046658">Tìm kiếm và nhận gợi ý</text>
+<text x="621" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Lọc theo danh mục, giá và sắp xếp</text>
+<ellipse cx="621" cy="356" rx="227.5" ry="43" stroke="#65b2a6" stroke-width="2" fill="#e3f6f1"/>
+<text x="621" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#046658">Xem chi tiết sản phẩm</text>
+<text x="621" y="377" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Xem ảnh, chọn biến thể và đọc giá</text>
+<text x="931" y="215" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#046658">GĐ3    /    WEB BUYER</text>
+<text x="931" y="248" text-anchor="start" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#162f4a">GET /search   ·   GET /search/suggest</text>
+<text x="931" y="276" text-anchor="start" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#162f4a">GET /public/categories</text>
+<text x="931" y="334" text-anchor="start" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#162f4a">GET /public/products/:id</text>
+<text x="931" y="367" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#046658">Chỉ nhận sản phẩm active của shop approved.</text>
+<text x="931" y="393" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">Sản phẩm đã ẩn trả về 404 ở trang chi tiết.</text>
+</g>
+<g id="nguoi-ban">
+<rect x="335" y="440" width="1145" height="240" rx="13" fill="#f7faff" stroke="#b4cdeb" stroke-width="1.5"/>
+<circle cx="169" cy="481" r="18" fill="#174c89"/>
+<path d="M169 507 v47 m-32 -29 h64 m-32 29 l-26 29 m26 -29 l26 29" stroke="#174c89" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="169" y="621" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#174c89">Người bán</text>
+<text x="169" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">JWT có vai trò seller</text>
+<path d="M210 525 L303 525" stroke="#174c89" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303 501 L303 615" stroke="#174c89" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303 501 L392 501" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<path d="M303 615 L392 615" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<ellipse cx="621" cy="501" rx="227.5" ry="43" stroke="#81abde" stroke-width="2" fill="#e9f2ff"/>
+<text x="621" y="497" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Xem hàng trong shop của mình</text>
+<text x="621" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Xem danh mục và danh sách sản phẩm</text>
+<ellipse cx="621" cy="615" rx="227.5" ry="43" stroke="#81abde" stroke-width="2" fill="#e9f2ff"/>
+<text x="621" y="611" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Đăng, chỉnh sửa hoặc ẩn hàng</text>
+<text x="621" y="636" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Giá, biến thể, ảnh và trạng thái</text>
+<text x="931" y="474" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#174c89">GĐ2    /    WEB SELLER</text>
+<text x="931" y="507" text-anchor="start" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#162f4a">GET /categories   ·   GET /products</text>
+<text x="931" y="538" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">Catalog xác minh chủ shop và trạng thái approved.</text>
+<text x="931" y="589" text-anchor="start" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#162f4a">POST /products   ·   PUT /products/:id</text>
+<text x="931" y="621" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#174c89">Không được sửa sản phẩm của shop khác.</text>
+<text x="931" y="650" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">Sản phẩm banned bị khóa chỉnh sửa.</text>
+</g>
+<g id="quan-tri-vien">
+<rect x="335" y="699" width="1145" height="180" rx="13" fill="#f7faff" stroke="#b4cdeb" stroke-width="1.5"/>
+<circle cx="169" cy="701" r="18" fill="#174c89"/>
+<path d="M169 727 v47 m-32 -29 h64 m-32 29 l-26 29 m26 -29 l26 29" stroke="#174c89" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="169" y="841" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#174c89">Quản trị viên</text>
+<text x="169" y="870" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">JWT có vai trò admin</text>
+<path d="M210 745 H303 V789 H392" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<ellipse cx="621" cy="789" rx="227.5" ry="43" stroke="#81abde" stroke-width="2" fill="#e9f2ff"/>
+<text x="621" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Duyệt hồ sơ shop</text>
+<text x="621" y="810" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Cấp quyền seller qua Identity</text>
+<text x="931" y="738" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#174c89">GĐ2    /    CHỈ CÓ API</text>
+<text x="931" y="775" text-anchor="start" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#162f4a">POST /admin/shops/:id/approve</text>
+<text x="931" y="810" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#174c89">Duyệt shop pending, cho phép duyệt lặp.</text>
+<text x="931" y="840" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#455f78">Từ chối khi shop đang suspended.</text>
+</g>
+<g id="ghi-chu">
+<path d="M40 902 L1480 902" stroke="#b7c7d5" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="50" cy="936" r="5" fill="#455f78"/>
+<text x="67" y="943" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#455f78">Chưa triển khai màn hình admin, giỏ hàng, giữ tồn kho, đơn hàng, thanh toán hay đánh giá trong GĐ3.</text>
+</g>
+</svg>

@@ -16,7 +16,7 @@ if (process.argv.includes('--upgrade')) {
   const missing = Object.entries(parseEnv(env.slice(env.indexOf('SHOP_DB_PASSWORD='))))
     .filter(([key]) => !(key in existing));
   if (missing.length) appendFileSync('.env', '\n' + missing.map(pair => pair.join('=')).join('\n') + '\n');
-  console.log('Added', missing.length, 'missing GD2 settings');
+  console.log('Added', missing.length, 'missing settings');
 } else {
   writeFileSync('.env', env, { flag: 'wx', mode: 0o600 });
   console.log('Created .env');

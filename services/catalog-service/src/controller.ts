@@ -9,19 +9,24 @@ import { type Principal, maxBytes, maxImages, productInput, shop } from '@muane/
 import { dto, internal, InternalGuard, JwtGuard, RolesGuard, Roles, ServiceDatabase } from '@muane/nest-common';
 import { Media, type Upload } from './media';
 import { Products } from './products';
+import { ApprovedShops } from './public';
 
 type SellerRequest = Request & { user: Principal; shopId: string };
+
+async function approvedShop(req: SellerRequest) {
+  const result = await internal('SHOP_PORT', '/shops/me', String(req.get('x-request-id')), req.headers.authorization);
+  const own = shop.safeParse((await result.json()).shop);
+  return own.success && own.data.ownerId === req.user.sub && own.data.status === 'approved'
+    ? own.data.id : undefined;
+}
 
 @Injectable()
 export class ApprovedOwner implements CanActivate {
   async canActivate(ctx: ExecutionContext) {
     const req = ctx.switchToHttp().getRequest<SellerRequest>();
-    const result = await internal('SHOP_PORT', '/shops/me', String(req.get('x-request-id')), req.headers.authorization);
-    const own = shop.safeParse((await result.json()).shop);
-    if (!own.success || own.data.ownerId !== req.user.sub || own.data.status !== 'approved') {
-      throw new ForbiddenException('Shop chưa được duyệt hoặc đã bị tạm ngưng.');
-    }
-    req.shopId = own.data.id;
+    const shopId = await approvedShop(req);
+    if (!shopId) throw new ForbiddenException('Shop chưa được duyệt hoặc đã bị tạm ngưng.');
+    req.shopId = shopId;
     return true;
   }
 }
@@ -68,15 +73,30 @@ export class CatalogController {
   }
 }
 
+@Injectable()
+export class MediaSession extends JwtGuard {
+  canActivate(ctx: ExecutionContext) {
+    const req = ctx.switchToHttp().getRequest<Request>();
+    return !req.headers.authorization || super.canActivate(ctx);
+  }
+}
+
 @Controller('media')
-@UseGuards(InternalGuard)
+@UseGuards(InternalGuard, MediaSession)
 export class MediaController {
-  constructor(private readonly db: ServiceDatabase, private readonly media: Media) {}
+  constructor(private readonly db: ServiceDatabase, private readonly media: Media,
+    private readonly approved: ApprovedShops) {}
 
   @Get(':id')
-  async read(@Param('id', ParseUUIDPipe) id: string) {
-    const { rows } = await this.db.pool.query('SELECT object_key FROM product_images WHERE id=$1', [id]);
-    if (!rows.length) throw new NotFoundException();
-    return new StreamableFile(await this.media.get(rows[0].object_key), { type: 'image/webp' });
+  async read(@Param('id', ParseUUIDPipe) id: string, @Req() req: SellerRequest) {
+    const { rows: [image] } = await this.db.pool.query(
+      `SELECT i.object_key, p.shop_id, p.status FROM product_images i
+       JOIN products p ON p.id=i.product_id WHERE i.id=$1`, [id]);
+    if (!image) throw new NotFoundException();
+    const visible = image.status === 'active'
+      ? (await this.approved.lookup([image.shop_id], String(req.get('x-request-id')))).has(image.shop_id)
+      : req.user?.role === 'seller' && await approvedShop(req) === image.shop_id;
+    if (!visible) throw new NotFoundException();
+    return new StreamableFile(await this.media.get(image.object_key), { type: 'image/webp' });
   }
 }

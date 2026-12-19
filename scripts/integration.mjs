@@ -7,6 +7,7 @@ import { ServiceDatabase } from '../packages/nest-common/dist/index.js';
 import { productExchange } from '../packages/contracts/dist/index.js';
 import { seedAccounts } from '../services/identity-service/dist/demo.js';
 import { start } from './start.mjs';
+import { checkSearch } from './search-check.mjs';
 
 if (process.env.NODE_ENV === 'production') throw new Error('Development only');
 const fromCatalog = createRequire(new URL('../services/catalog-service/package.json', import.meta.url));
@@ -96,7 +97,7 @@ try {
     'SELECT id FROM categories ORDER BY position LIMIT 1')).rows[0]?.id ??
     (await db.pool.query("INSERT INTO categories(name,slug) VALUES ('Công nghệ','cong-nghe') RETURNING id")).rows[0].id;
   const input = {
-    categoryId, name: 'Sản phẩm kiểm thử', description: 'MinIO', slug: 'demo-' + suffix,
+    categoryId, name: 'Đèn ' + suffix.replaceAll('-', '').slice(0, 14), description: 'MinIO', slug: 'demo-' + suffix,
     variants: [{ name: 'Đỏ', sku: 'red-' + suffix, price: '9007199254740993', salePrice: '79000' },
       { name: 'Xanh', sku: 'blue-' + suffix, price: '85000' }], status: 'active'
   };
@@ -183,7 +184,7 @@ try {
     broker = undefined;
     offline = true;
     rabbit('stop');
-    await call(200, path, b.access, { ...edit, name: 'Đang chờ RabbitMQ' }, 'PUT');
+    await call(200, path, b.access, { ...edit, description: 'Đang chờ RabbitMQ' }, 'PUT');
     const waiting = await eventually(async () => (await db.pool.query(
       'SELECT id, attempts FROM outbox_events WHERE aggregate_id=$1 AND published_at IS NULL AND attempts>0',
       [item.id])).rows[0]);
@@ -207,6 +208,22 @@ try {
     await reader.close();
     assert.ok(found, 'recovered event not delivered to RabbitMQ');
     console.log('PASS confirmed after recovery, same eventId', waiting.id);
+  }
+  try {
+    await checkSearch({ base, a, b, item, edit, call, suffix, broker, events, eventually, shopDb });
+  } finally {
+    // These two owners were just registered with a random suffix for this run.
+    for (const owner of [a, b]) {
+      const active = (await call(200, '/products?status=active', owner.access)).data.items;
+      for (const product of active) {
+        const { name, slug, categoryId, description, variants, images } = product;
+        if (slug === 'demo-' + suffix || slug === 'light-' + suffix) {
+          await call(200, '/products/' + product.id, owner.access, {
+            name, slug, categoryId, description, variants, images: images.map(({ id }) => ({ id })), status: 'hidden'
+          }, 'PUT');
+        }
+      }
+    }
   }
 } finally {
   if (offline) rabbit('start');

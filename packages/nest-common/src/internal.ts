@@ -16,7 +16,7 @@ export class InternalGuard implements CanActivate {
   }
 }
 
-export async function internal(port: 'SHOP_PORT' | 'CATALOG_PORT' | 'IDENTITY_PORT', path: string,
+export async function internal(port: 'SHOP_PORT' | 'CATALOG_PORT' | 'IDENTITY_PORT' | 'SEARCH_PORT', path: string,
   requestId: string, authorization = '', init: RequestInit = {}) {
   const response = await fetch('http://127.0.0.1:' + Number(required(port)) + path, {
     ...init, redirect: 'error',

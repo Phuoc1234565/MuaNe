@@ -4,12 +4,13 @@ import type { Category, Product, ProductInput } from '@muane/contracts';
 import type { Api } from '@/lib/api';
 import { slugify, statuses } from '@/lib/utils';
 import { Button } from './ui/button';
+import { SellerImage } from './seller-image';
 
 type Photo = { url: string; file?: File; id?: string };
 type Variant = ProductInput['variants'][number];
 const blank = (): Variant => ({ name: '', sku: '', price: '', salePrice: null, attributes: {} });
 
-function Photos({ photos, change }: { photos: Photo[]; change: (photos: Photo[]) => void }) {
+function Photos({ api, photos, change }: { api: Api; photos: Photo[]; change: (photos: Photo[]) => void }) {
   const [selected, setSelected] = useState(0);
   const [error, setError] = useState('');
   const urls = useRef<string[]>([]);
@@ -42,14 +43,15 @@ function Photos({ photos, change }: { photos: Photo[]; change: (photos: Photo[])
     <h2>Ảnh sản phẩm</h2>
     <input className="hidden" type="file" multiple accept="image/jpeg,image/png,image/webp" ref={file}
       onChange={e => { add(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
-    {photos.length ? <img className="preview" alt={'Xem trước ảnh ' + (selected + 1)} src={photos[selected].url} /> :
+    {photos.length ? <SellerImage api={api} className="preview" alt={'Xem trước ảnh ' + (selected + 1)}
+      path={photos[selected].url} /> :
       <button type="button" className="preview picker" onClick={() => file.current?.click()}>
         <Camera size={44} />Chọn ảnh sản phẩm<span>JPEG, PNG, WebP · Tối đa 5 MB mỗi ảnh</span>
       </button>}
     <div className="thumbs">
       {photos.map((photo, index) => <button type="button" key={photo.url} onClick={() => setSelected(index)}
         aria-pressed={index === selected} aria-label={'Xem ảnh ' + (index + 1)}>
-        <img src={photo.url} alt="" />
+        <SellerImage api={api} path={photo.url} alt="" />
         {index === 0 && <Star fill="currentColor" size={20} />}
       </button>)}
       {photos.length > 0 && photos.length < 8 && <button className="picker" type="button"
@@ -74,7 +76,7 @@ export function ProductEditor({ api, product, back, saved }: {
 }) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [photos, setPhotos] = useState<Photo[]>(() =>
-    product?.images.map(i => ({ id: i.id, url: api.base + i.url })) ?? []);
+    product?.images.map(i => ({ id: i.id, url: i.url })) ?? []);
   const [variants, setVariants] = useState<Variant[]>(product?.variants ?? [blank()]);
   const [slug, setSlug] = useState(product?.slug ?? '');
   const [error, setError] = useState('');
@@ -151,7 +153,7 @@ export function ProductEditor({ api, product, back, saved }: {
         <Button variant="outline" size="sm" disabled={variants.length === 50}
           onClick={() => setVariants([...variants, blank()])}><Plus size={19} />Thêm phân loại</Button>
       </section>
-      <Photos photos={photos} change={setPhotos} />
+      <Photos api={api} photos={photos} change={setPhotos} />
     </fieldset>
     <div className="actions">
       {error && <p className="error" role="alert">{error}</p>}

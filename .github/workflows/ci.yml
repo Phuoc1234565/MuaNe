@@ -25,6 +25,11 @@ jobs:
       - run: pnpm infra up -d --wait --wait-timeout 360
       - run: pnpm migrate
       - run: pnpm migrate
+      - run: pnpm seed:demo
+      - run: pnpm seed:demo
       - run: pnpm smoke --rate-limit
+      # The auth smoke deliberately exhausts this IP's one-minute Redis login budget.
+      - run: sleep 61
+      - run: pnpm integration --meili-outage
       - if: always() && hashFiles('.env') != ''
         run: pnpm infra down

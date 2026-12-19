@@ -6,10 +6,11 @@ import { GatewayController } from './controller';
 import { IdentityClient } from './identity';
 import { LoginLimit } from './login-limit';
 import { CommerceController } from './commerce';
+import { BuyerController } from './buyer';
 import { internal } from '@muane/nest-common';
 
 @Module({
-  controllers: [HealthController, GatewayController, CommerceController],
+  controllers: [HealthController, GatewayController, CommerceController, BuyerController],
   providers: [
     IdentityClient, LoginLimit, JwtGuard, RolesGuard,
     {
@@ -17,7 +18,8 @@ import { internal } from '@muane/nest-common';
       useFactory: (identity: IdentityClient, limiter: LoginLimit) => ({
         identity: () => identity.probe(), redis: () => limiter.probe(),
         shop: () => internal('SHOP_PORT', '/ready', '').then(r => r.json()),
-        catalog: () => internal('CATALOG_PORT', '/ready', '').then(r => r.json())
+        catalog: () => internal('CATALOG_PORT', '/ready', '').then(r => r.json()),
+        search: () => internal('SEARCH_PORT', '/ready', '').then(r => r.json())
       })
     }
   ]

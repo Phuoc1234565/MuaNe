@@ -5,15 +5,16 @@ import {
   CHECKS, HealthController, checkBroker, configureHttp, required, ServiceDatabase,
   InternalGuard, JwtGuard, RolesGuard
 } from '@muane/nest-common';
-import { CatalogController, MediaController, ApprovedOwner } from './controller';
+import { CatalogController, MediaController, ApprovedOwner, MediaSession } from './controller';
+import { ApprovedShops, PublicCatalog } from './public';
 import { Products } from './products';
 import { Media } from './media';
 import { OutboxWorker } from './outbox';
 
 @Module({
-  controllers: [HealthController, CatalogController, MediaController],
+  controllers: [HealthController, CatalogController, MediaController, PublicCatalog],
   providers: [
-    InternalGuard, JwtGuard, RolesGuard, ApprovedOwner, Products, Media, OutboxWorker,
+    InternalGuard, JwtGuard, RolesGuard, ApprovedOwner, MediaSession, ApprovedShops, Products, Media, OutboxWorker,
     { provide: ServiceDatabase, useFactory: () => new ServiceDatabase('catalog') },
     {
       provide: CHECKS, inject: [ServiceDatabase, Media],

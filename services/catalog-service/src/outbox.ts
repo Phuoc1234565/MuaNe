@@ -1,7 +1,7 @@
 import { Injectable, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
 import { connect, type ChannelModel, type ConfirmChannel } from 'amqplib';
 import { type ProductEvent, productExchange } from '@muane/contracts';
-import { required, ServiceDatabase } from '@muane/nest-common';
+import { bindSearch, required, ServiceDatabase } from '@muane/nest-common';
 
 export function retrySeconds(attempts: number) {
   return Math.min(60, 2 ** Math.min(attempts, 6));
@@ -42,7 +42,7 @@ export class OutboxWorker implements OnModuleInit, OnModuleDestroy {
     });
     const channel = await conn.createConfirmChannel();
     channel.on('error', () => {});
-    await channel.assertExchange(productExchange, 'topic', { durable: true });
+    await bindSearch(channel);
     await channel.assertQueue('muane.catalog.events', { durable: true });
     await channel.bindQueue('muane.catalog.events', productExchange, 'product.*');
     this.channel = channel;

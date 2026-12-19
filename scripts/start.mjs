@@ -27,9 +27,12 @@ export function start(output) {
       'CATALOG_PORT', 'SHOP_PORT', 'POSTGRES_PORT', 'CATALOG_DB_PASSWORD', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD',
       'MINIO_PORT', 'MINIO_ACCESS_KEY', 'MINIO_SECRET_KEY', 'MINIO_BUCKET'
     ], output),
+    launch('search-service', [
+      'SEARCH_PORT', 'CATALOG_PORT', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD', 'MEILI_PORT', 'MEILI_MASTER_KEY'
+    ], output),
     launch('gateway', [
       'GATEWAY_PORT', 'IDENTITY_PORT', 'SHOP_PORT', 'CATALOG_PORT', 'SELLER_PORT',
-      'REDIS_PORT', 'REDIS_PASSWORD', 'COOKIE_SECURE'
+      'REDIS_PORT', 'REDIS_PASSWORD', 'COOKIE_SECURE', 'SEARCH_PORT'
     ], output)
   ];
   let closing = false;

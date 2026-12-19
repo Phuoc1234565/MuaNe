@@ -4,6 +4,7 @@ import type { Product, ProductPage } from '@muane/contracts';
 import type { Api } from '@/lib/api';
 import { price, statuses } from '@/lib/utils';
 import { Button } from './ui/button';
+import { SellerImage } from './seller-image';
 
 export function ProductList({ api, edit }: { api: Api; edit: (product?: Product) => void }) {
   const [data, setData] = useState<ProductPage>();
@@ -54,7 +55,7 @@ export function ProductList({ api, edit }: { api: Api; edit: (product?: Product)
                 .reduce((a, b) => BigInt(a) < BigInt(b) ? a : b);
               return <article className="product-row" key={item.id}>
                 <div className="product-name">
-                  {item.images.length ? <img src={api.base + item.images[0].url} alt={item.name} /> :
+                  {item.images.length ? <SellerImage api={api} path={item.images[0].url} alt={item.name} /> :
                     <div className="placeholder"><ImageIcon /></div>}
                   <strong>{item.name}</strong>
                 </div>

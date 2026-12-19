@@ -2,7 +2,7 @@ import {
   Body, ConflictException, Controller, ForbiddenException, Get, Headers, HttpCode,
   NotFoundException, Param, ParseUUIDPipe, Post, UseGuards
 } from '@nestjs/common';
-import { type Principal, type Shop, shopApplication } from '@muane/contracts';
+import { type Principal, type Shop, publicIds, shopApplication } from '@muane/contracts';
 import {
   CurrentUser, dto, InternalGuard, internal, JwtGuard, Roles, RolesGuard, ServiceDatabase
 } from '@muane/nest-common';
@@ -13,6 +13,21 @@ const columns = `id, owner_id AS "ownerId", name, slug, description, logo_url AS
 export function needsApproval(status: Shop['status']) {
   if (status === 'suspended') throw new ForbiddenException('Shop đang bị tạm ngưng.');
   return status === 'pending';
+}
+
+@Controller('internal/public-shops')
+@UseGuards(InternalGuard)
+export class PublicShops {
+  constructor(private readonly db: ServiceDatabase) {}
+
+  @Post()
+  @HttpCode(200)
+  async approved(@Body() body: unknown) {
+    const { ids } = dto(publicIds, body);
+    return (await this.db.pool.query<Pick<Shop, 'id' | 'name'>>(
+      "SELECT id, name FROM shops WHERE status='approved' AND id=ANY($1::uuid[])", [ids]
+    )).rows;
+  }
 }
 
 @Controller('shops')

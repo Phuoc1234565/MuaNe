@@ -1,5 +1,22 @@
 name: muane
 services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.15.2
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?}
+      MEILI_ENV: production
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MAX_INDEXING_THREADS: "1"
+      MEILI_MAX_INDEXING_MEMORY: 256Mb
+    ports:
+      - "127.0.0.1:${MEILI_PORT}:7700"
+    volumes:
+      - meilidata:/meili_data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7700/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 15
   postgres:
     image: postgres:16-alpine
     environment:
@@ -60,5 +77,6 @@ services:
       timeout: 5s
       retries: 20
 volumes:
+  meilidata:
   pgdata:
   miniodata:

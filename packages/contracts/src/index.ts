@@ -1,5 +1,6 @@
 import { z } from 'zod';
 export * from './commerce';
+export * from './search';
 
 export const role = z.enum(['buyer', 'seller', 'admin']);
 export type Role = z.infer<typeof role>;

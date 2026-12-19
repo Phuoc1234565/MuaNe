@@ -27,6 +27,37 @@ importers:
         specifier: ^8.50.0
         version: 8.76.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
 
+  apps/web-buyer:
+    dependencies:
+      '@fontsource/be-vietnam-pro':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@muane/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      lucide-react:
+        specifier: ^0.562.0
+        version: 0.562.0(react@19.3.1)
+      next:
+        specifier: ^16.1.0
+        version: 16.5.3(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.3
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.3
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.7
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.3.0(@types/react@19.3.4)
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
   apps/web-seller:
     dependencies:
       '@fontsource/be-vietnam-pro':
@@ -265,6 +296,40 @@ importers:
       '@types/pg':
         specifier: ^8.16.0
         version: 8.23.1
+
+  services/search-service:
+    dependencies:
+      '@muane/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@muane/nest-common':
+        specifier: workspace:*
+        version: link:../../packages/nest-common
+      '@nestjs/common':
+        specifier: ^11.1.11
+        version: 11.2.14(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: ^11.1.11
+        version: 11.2.14(@nestjs/common@11.2.14(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.2.14)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/platform-express':
+        specifier: ^11.1.11
+        version: 11.2.14(@nestjs/common@11.2.14(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.14)
+      amqplib:
+        specifier: ^0.10.9
+        version: 0.10.9
+      reflect-metadata:
+        specifier: ^0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      zod:
+        specifier: ^4.3.5
+        version: 4.6.7
+    devDependencies:
+      '@types/amqplib':
+        specifier: ^0.10.8
+        version: 0.10.8
 
   services/shop-service:
     dependencies:

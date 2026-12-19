@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1323" viewBox="0 0 1520 1323" role="img" aria-labelledby="title desc">
+<title id="title">Truy vấn và xác minh trạng thái công khai</title>
+<desc id="desc">Kết quả tìm kiếm và gợi ý qua Search. Trang chi tiết gọi thẳng Catalog qua Gateway.</desc>
+<defs>
+<marker id="a162f4a" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#162f4a"/></marker>
+<marker id="a455f78" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#455f78"/></marker>
+<marker id="a174c89" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#174c89"/></marker>
+<marker id="a046658" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#046658"/></marker>
+<marker id="a86500d" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#86500d"/></marker>
+<marker id="aa1301b" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a1301b"/></marker>
+<marker id="a6442a0" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6442a0"/></marker>
+<marker id="affffff" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffffff"/></marker>
+</defs>
+<rect x="0" y="0" width="1520" height="1323" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<g id="tieu-de">
+<rect x="40" y="31" width="73" height="65" rx="12" fill="#162f4a" stroke="none" stroke-width="0"/>
+<text x="76" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff">06</text>
+<text x="137" y="56" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#162f4a">Truy vấn và xác minh trạng thái công khai</text>
+<text x="138" y="90" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#455f78">Kết quả tìm kiếm và gợi ý qua Search. Trang chi tiết gọi thẳng Catalog qua Gateway.</text>
+<text x="1480" y="57" text-anchor="end" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#046658">MuaNè   /   GĐ3</text>
+<path d="M40 119 L1480 119" stroke="#b7c7d5" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="thanh-phan">
+<rect x="41.5" y="143" width="177" height="68" rx="10" fill="#e9f2ff" stroke="#81abde" stroke-width="1.8"/>
+<text x="130" y="170.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Web Buyer</text>
+<text x="130" y="198.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Khách</text>
+<path d="M130 211 L130 1235" stroke="#9aafc3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="130" cy="1235" r="4" fill="#9aafc3"/>
+<rect x="284" y="143" width="186" height="68" rx="10" fill="#e9f2ff" stroke="#81abde" stroke-width="1.8"/>
+<text x="377" y="170.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Gateway</text>
+<text x="377" y="198.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">API công khai</text>
+<path d="M377 211 L377 1235" stroke="#9aafc3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="377" cy="1235" r="4" fill="#9aafc3"/>
+<rect x="532" y="143" width="198" height="68" rx="10" fill="#e3f6f1" stroke="#65b2a6" stroke-width="1.8"/>
+<text x="631" y="170.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#046658">Search</text>
+<text x="631" y="198.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Kiểm tra kết quả</text>
+<path d="M631 211 L631 1235" stroke="#9aafc3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="631" cy="1235" r="4" fill="#9aafc3"/>
+<rect x="786.5" y="143" width="189" height="68" rx="10" fill="#e3f6f1" stroke="#65b2a6" stroke-width="1.8"/>
+<text x="881" y="170.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#046658">Meilisearch</text>
+<text x="881" y="198.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Chỉ mục products</text>
+<path d="M881 211 L881 1235" stroke="#9aafc3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="881" cy="1235" r="4" fill="#9aafc3"/>
+<rect x="1045" y="143" width="188" height="68" rx="10" fill="#e9f2ff" stroke="#81abde" stroke-width="1.8"/>
+<text x="1139" y="170.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Catalog</text>
+<text x="1139" y="198.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Sản phẩm</text>
+<path d="M1139 211 L1139 1235" stroke="#9aafc3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="1139" cy="1235" r="4" fill="#9aafc3"/>
+<rect x="1303" y="143" width="178" height="68" rx="10" fill="#e9f2ff" stroke="#81abde" stroke-width="1.8"/>
+<text x="1392" y="170.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#174c89">Shop</text>
+<text x="1392" y="198.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#162f4a">Trạng thái shop</text>
+<path d="M1392 211 L1392 1235" stroke="#9aafc3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="1392" cy="1235" r="4" fill="#9aafc3"/>
+</g>
+<g id="tim-kiem">
+<rect x="40" y="231" width="1440" height="36" rx="6" fill="#e3f6f1" stroke="none" stroke-width="0"/>
+<text x="56" y="255" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#046658">01    Tìm kiếm và gợi ý    /    GET /search hoặc GET /search/suggest</text>
+<path d="M130 312 L377 312" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a046658)"/>
+<text x="253.5" y="303" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#046658">Từ khóa / bộ lọc</text>
+<path d="M377 357 L631 357" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a046658)"/>
+<text x="504" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#046658">Tham số hợp lệ</text>
+<path d="M631 402 L881 402" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a046658)"/>
+<text x="756" y="393" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#046658">Tìm trong products</text>
+<path d="M881 448 L631 448" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a046658)"/>
+<text x="756" y="439" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#046658">Các ID ứng viên</text>
+<path d="M631 497 L1139 497" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<text x="885" y="488" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">POST /internal/public-products  ·  danh sách ID</text>
+<path d="M1139 545 L1392 545" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<text x="1265.5" y="536" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#174c89">POST /internal/public-shops</text>
+<path d="M1392 591 L1139 591" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a174c89)"/>
+<text x="1265.5" y="582" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">Shop approved</text>
+<path d="M1139 640 L631 640" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a174c89)"/>
+<text x="885" y="631" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">Chỉ giữ sản phẩm active thuộc shop đã duyệt</text>
+<rect x="48" y="405" width="478" height="127" rx="10" fill="#f3f6f9" stroke="#c7d4e0" stroke-width="1.8"/>
+<text x="287" y="449.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334c64">Kiểm tra theo lô</text>
+<text x="287" y="477.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#162f4a">Không chuyển đoạn trích hay tổng thô</text>
+<text x="287" y="502.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#162f4a">từ chỉ mục đến trình duyệt.</text>
+<path d="M631 693 L377 693" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a046658)"/>
+<text x="504" y="684" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#046658">Dữ liệu đã xác minh</text>
+<path d="M377 737 L130 737" stroke="#046658" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a046658)"/>
+<text x="253.5" y="728" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#046658">Kết quả hoặc gợi ý</text>
+<rect x="729" y="661" width="730" height="102" rx="10" fill="#e3f6f1" stroke="#65b2a6" stroke-width="1.8"/>
+<text x="1094" y="706.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#046658">Hiển thị theo Catalog</text>
+<text x="1094" y="734.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#162f4a">Dùng tên, giá và ảnh công khai hiện tại. Tổng chỉ tính sản phẩm hợp lệ.</text>
+</g>
+<g id="loi">
+<rect x="40" y="784" width="1440" height="36" rx="6" fill="#ffede9" stroke="none" stroke-width="0"/>
+<text x="56" y="808" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a1301b">NẾU LỖI    /    Không truy cập được chỉ mục hoặc không thể xác minh qua Catalog và Shop</text>
+<path d="M631 865 L377 865" stroke="#a1301b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#aa1301b)"/>
+<text x="504" y="856" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#a1301b">HTTP 503</text>
+<path d="M377 908 L130 908" stroke="#a1301b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#aa1301b)"/>
+<text x="253.5" y="899" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#a1301b">Báo lỗi, cho thử lại</text>
+<rect x="729" y="837" width="730" height="88" rx="10" fill="#ffede9" stroke="#df917f" stroke-width="1.8"/>
+<text x="1094" y="874.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a1301b">Không trả dữ liệu chưa kiểm chứng</text>
+<text x="1094" y="902.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#162f4a">Phân biệt lỗi dịch vụ với kết quả rỗng.</text>
+</g>
+<g id="chi-tiet">
+<rect x="40" y="942" width="1440" height="36" rx="6" fill="#e9f2ff" stroke="none" stroke-width="0"/>
+<text x="56" y="966" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#174c89">02    Xem chi tiết độc lập    /    Có thể mở URL trực tiếp ngay cả khi Meilisearch đang lỗi</text>
+<path d="M130 1026 L377 1026" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<text x="253.5" y="1017" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">GET /public/products/:id</text>
+<path d="M377 1066 L1139 1066" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<text x="758" y="1057" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">GET /public/products/:id  ·  x-internal-key</text>
+<path d="M1139 1109 L1392 1109" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a174c89)"/>
+<text x="1265.5" y="1100" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#174c89">POST /internal/public-shops</text>
+<path d="M1392 1147 L1139 1147" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a174c89)"/>
+<text x="1265.5" y="1138" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">Shop được phép hiện</text>
+<path d="M1139 1188 L377 1188" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a174c89)"/>
+<text x="758" y="1179" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">Công khai → chi tiết và biến thể   /   Ẩn, bị cấm hoặc shop không hợp lệ → 404</text>
+<path d="M377 1229 L130 1229" stroke="#174c89" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a174c89)"/>
+<text x="253.5" y="1220" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#174c89">Chi tiết hoặc 404</text>
+</g>
+<g id="ghi-chu">
+<path d="M40 1256 L1480 1256" stroke="#b7c7d5" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="50" cy="1290" r="5" fill="#455f78"/>
+<text x="67" y="1297" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#455f78">Khi Catalog hoặc Shop gặp lỗi, giao diện không hiển thị dữ liệu cũ. Ảnh sản phẩm được đọc qua GET /media/:id.</text>
+</g>
+</svg>
