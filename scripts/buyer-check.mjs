@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 
@@ -29,9 +28,28 @@ assert.equal(product.category.name, 'Nghệ thuật và sáng tạo');
 assert.equal(product.images.length, 2);
 const detail = '/san-pham/' + card.id;
 const filters = { q: 'tranh in', categoryId: product.category.id, minPrice: '79000', maxPrice: '129000' };
+const demo = { product, filters, detail };
+const headphones = await headphoneListing();
+console.log('Screenshot product:', (headphones ?? demo).product.name);
 const input = page => page.getByRole('combobox', { name: 'Tìm sản phẩm' });
 const selectedPrice = page => page.locator('.sale .price');
 const digits = text => text.replace(/\D/g, '');
+
+async function headphoneListing() {
+  const q = 'tai nghe';
+  const result = await api('/search?' + new URLSearchParams({ q, limit: '50' }));
+  const airBeat = result.items.find(item => item.slug === 'sp01-tai-nghe-airbeat-h1');
+  if (!airBeat) return null;
+  const item = await api('/public/products/' + airBeat.id);
+  assert.equal(item.category.name, 'Công nghệ');
+  const categoryId = item.category.id;
+  const prices = result.items.filter(hit => hit.category.id === categoryId)
+    .map(hit => BigInt(hit.price)).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+  return {
+    product: item, detail: '/san-pham/' + item.id,
+    filters: { q, categoryId, minPrice: String(prices[0]), maxPrice: String(prices.at(-1)) }
+  };
+}
 
 async function canonical(page) {
   const actual = new URL(await page.locator('link[rel=canonical]').getAttribute('href'));
@@ -41,23 +59,36 @@ async function canonical(page) {
 }
 
 async function frame(page, name, mobile) {
-  await page.evaluate(async () => {
-    globalThis.scrollTo(0, 0);
-    await globalThis.document.fonts.ready;
-  });
-  await page.waitForFunction(() => {
+  const fullPage = mobile && name !== 'home';
+  await page.mouse.move(0, 0);
+  if (mobile && name === 'results') {
+    await page.locator('.category-options label:has(:checked)').scrollIntoViewIfNeeded();
+  }
+  await page.evaluate(async full => {
     const doc = globalThis.document;
-    return [...doc.images].every(image => {
+    await doc.fonts.ready;
+    // Scroll through long mobile listings to trigger native lazy loading.
+    if (full) {
+      for (let y = 0; y < doc.documentElement.scrollHeight; y += globalThis.innerHeight) {
+        globalThis.scrollTo(0, y);
+        await new Promise(resolve => globalThis.requestAnimationFrame(resolve));
+      }
+    }
+    globalThis.scrollTo(0, 0);
+    await new Promise(resolve => globalThis.requestAnimationFrame(resolve));
+    const visible = [...doc.images].filter(image => {
       const rect = image.getBoundingClientRect();
-      return !rect.width || !rect.height || rect.top >= globalThis.innerHeight || rect.bottom <= 0 ||
-        (image.complete && image.naturalWidth > 0);
+      return rect.width && rect.height && (full || (rect.top < globalThis.innerHeight && rect.bottom > 0));
     });
-  });
+    await Promise.all(visible.map(image => image.decode()));
+    await doc.fonts.ready;
+  }, fullPage);
   const overflow = await page.evaluate(() => globalThis.document.documentElement.scrollWidth - globalThis.innerWidth);
   assert.ok(overflow <= 1, name + ' page overflow: ' + overflow);
+  assert.equal(await page.locator('main .no-photo[aria-label="Không tải được ảnh"]').count(), 0, name);
   await canonical(page);
-  const path = join(mobile ? tmpdir() : output, 'gd3-' + name + (mobile ? '-mobile' : '') + '.jpg');
-  await page.screenshot({ path, type: 'jpeg', quality: 85, animations: 'disabled' });
+  const path = join(output, 'gd3-' + name + (mobile ? '-mobile' : '') + '.jpg');
+  await page.screenshot({ path, fullPage, type: 'jpeg', quality: 89, animations: 'disabled' });
   console.log('Saved', path);
 }
 
@@ -91,7 +122,7 @@ async function gallery(page, mobile) {
   const image = page.locator('.stage img');
   assert.equal(await image.getAttribute('src'), product.images[0].url);
   assert.equal(digits(await selectedPrice(page).innerText()), '89000');
-  await frame(page, 'detail', mobile);
+  if (!headphones) await frame(page, 'detail', mobile);
   await page.getByRole('button', { name: 'Xem ảnh 2' }).click();
   await page.locator('.stage img[src="' + product.images[1].url + '"]').waitFor();
   await image.evaluate(element => element.decode());
@@ -101,7 +132,7 @@ async function gallery(page, mobile) {
   assert.equal(digits(await selectedPrice(page).innerText()), '89000');
 }
 
-async function checkSelection(page, sorted) {
+async function checkSelection(page, sorted, { detail, filters }) {
   await page.locator('.listing .card[href="' + detail + '"]').waitFor();
   const params = new URL(page.url()).searchParams;
   for (const [key, value] of Object.entries(filters)) assert.equal(params.get(key), value);
@@ -113,7 +144,8 @@ async function checkSelection(page, sorted) {
   }
 }
 
-async function listing(page, mobile) {
+async function listing(page, mobile, scenario) {
+  const { product, filters } = scenario;
   const box = input(page);
   await box.fill(filters.q);
   await box.press('Enter');
@@ -123,30 +155,30 @@ async function listing(page, mobile) {
   await page.getByLabel('Giá tối đa').fill(filters.maxPrice);
   await page.getByRole('button', { name: 'Áp dụng' }).click();
   await page.waitForURL(url => url.searchParams.has('minPrice'));
-  await checkSelection(page, false);
+  await checkSelection(page, false, scenario);
   await page.getByRole('link', { name: 'Giá tăng' }).click();
   await page.waitForURL(url => url.searchParams.get('sort') === 'price_asc');
-  await checkSelection(page, true);
+  await checkSelection(page, true, scenario);
   const sorted = page.url();
   await page.reload();
   assert.equal(page.url(), sorted);
-  await checkSelection(page, true);
-  const prices = (await page.locator('.listing .card .price').allInnerTexts()).map(value => Number(digits(value)));
-  assert.ok(prices.length >= 2);
-  assert.ok(prices.every(price => price >= 79000 && price <= 129000));
-  assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
-  await frame(page, 'results', mobile);
+  await checkSelection(page, true, scenario);
+  const prices = (await page.locator('.listing .card .price').allInnerTexts()).map(value => BigInt(digits(value)));
+  assert.ok(prices.length >= (scenario === demo ? 2 : 1));
+  assert.ok(prices.every(price => price >= BigInt(filters.minPrice) && price <= BigInt(filters.maxPrice)));
+  assert.ok(prices.every((price, i) => !i || prices[i - 1] <= price));
+  if (scenario === (headphones ?? demo)) await frame(page, 'results', mobile);
   await page.goBack();
-  await checkSelection(page, false);
+  await checkSelection(page, false, scenario);
   await page.goForward();
-  await checkSelection(page, true);
+  await checkSelection(page, true, scenario);
   assert.equal(page.url(), sorted);
 }
 
 async function checkBrowser(browser, mobile) {
   const context = await browser.newContext({
     locale: 'vi-VN', isMobile: mobile, hasTouch: mobile,
-    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 960 }
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 1050 }
   });
   try {
     const page = await context.newPage();
@@ -156,10 +188,27 @@ async function checkBrowser(browser, mobile) {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(buyer);
     await page.locator('.latest a.card').first().waitFor();
+    const hero = page.locator('a.hero');
+    assert.ok((await hero.getAttribute('href')).startsWith('/tim-kiem'));
+    if (headphones) {
+      const homeCard = page.locator('.latest a.card[href="' + headphones.detail + '"]');
+      if (await homeCard.count()) {
+        assert.equal(await homeCard.locator('img').getAttribute('src'), headphones.product.images[0].url);
+      }
+    }
     await frame(page, 'home', mobile);
     await suggestions(page);
     await gallery(page, mobile);
-    await listing(page, mobile);
+    await listing(page, mobile, demo);
+    if (headphones) {
+      await listing(page, mobile, headphones);
+      await page.locator('.listing .card[href="' + headphones.detail + '"]').click();
+      await page.waitForURL(buyer + headphones.detail);
+      await page.getByRole('heading', { name: headphones.product.name, exact: true }).waitFor();
+      assert.equal(await page.locator('.stage img').getAttribute('src'), headphones.product.images[0].url);
+      assert.equal(digits(await selectedPrice(page).innerText()), headphones.product.price);
+      await frame(page, 'detail', mobile);
+    }
     await page.goto(buyer + '/tim-kiem?q=xyzkhongcosanpham872923');
     await page.getByRole('heading', { name: 'Không tìm thấy sản phẩm' }).waitFor();
     if (process.env.HIDDEN_ID) {

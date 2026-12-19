@@ -6,7 +6,8 @@ import { productInput } from '../packages/contracts/dist/index.js';
 import { seedAccounts } from '../services/identity-service/dist/demo.js';
 import { seedShops } from '../services/shop-service/dist/demo.js';
 import { Products } from '../services/catalog-service/dist/products.js';
-import { Media } from '../services/catalog-service/dist/media.js';
+import { Media, decode } from '../services/catalog-service/dist/media.js';
+import { buffer } from 'node:stream/consumers';
 
 if (process.env.NODE_ENV === 'production') throw new Error('Development only');
 const root = resolve(process.env.MUANE_ASSETS || '.');
@@ -52,9 +53,44 @@ if (missing.length || ambiguous.length || rows.length < 100 || rows.length > 200
 const names = ['Mộc Studio', 'Nhà Mây', 'Góc Nhỏ'];
 const shops = await seedShops(await seedAccounts(names), names);
 const db = new ServiceDatabase('catalog');
-const products = new Products(db, new Media());
+const media = new Media();
+const products = new Products(db, media);
 const categories = new Map();
-let created = 0, uploaded = 0, images = 0;
+// One-based photo numbers in the original, validated five-view galleries.
+const covers = {
+  SP01: 4, SP02: 4, SP03: 2, SP04: 4, SP05: 2, SP06: 2, SP07: 5, SP08: 2,
+  SP09: 2, SP10: 4, SP11: 4, SP12: 5, SP29: 4, SP30: 4, SP31: 2, SP32: 4,
+  SP33: 5, SP34: 5, SP40: 5, SP41: 5, SP62: 5
+};
+function gallery(sku, photos) {
+  const index = (covers[sku] ?? 1) - 1;
+  return [photos[index], ...photos.filter((_, i) => i !== index)];
+}
+
+// The optional local upgrade reuses existing image IDs. Skip edited listings and
+// verify the old cover against the source file so running it twice is harmless.
+async function refreshCover(shopId, productId, row) {
+  const { rows: [match] } = await db.pool.query(
+    `SELECT i.object_key FROM products p JOIN product_images i ON i.product_id=p.id AND i.position=0
+     WHERE p.id=$1 AND p.shop_id=$2 AND p.status='active' AND p.created_at=p.updated_at`,
+    [productId, shopId]);
+  if (!match) return false;
+  const original = await decode({ buffer: await readFile(resolve(root, row.pics[0])), mimetype: 'image/webp' });
+  if (!original.equals(await buffer(await media.get(match.object_key)))) return false;
+  const { items } = await products.list(shopId, { q: row.id, limit: 50 });
+  const product = items.find(item => item.id === productId);
+  if (!product || product.images.length !== 5 || product.variants.length !== 1 ||
+      product.variants[0].sku !== row.id || product.status !== 'active') return false;
+  const { name, slug, categoryId, brand, description, status, variants } = product;
+  const input = productInput.parse({
+    name, slug, categoryId, brand, description, status, variants,
+    images: gallery(row.id, product.images).map(({ id }) => ({ id }))
+  });
+  await products.save(shopId, productId, input, [], randomUUID());
+  return true;
+}
+
+let created = 0, uploaded = 0, images = 0, refreshed = 0;
 try {
   for (const [index, [name, children]] of Object.entries(groups).entries()) {
     const key = slug(name);
@@ -73,6 +109,8 @@ try {
       [key]);
     if (existing.rowCount) {
       if (existing.rows[0].shop_id !== shopId) throw new Error('Conflicting slug ' + key);
+      if (process.argv.includes('--refresh-covers') && covers[id] &&
+          await refreshCover(shopId, existing.rows[0].id, row)) refreshed++;
       images += existing.rows[0].count;
       continue;
     }
@@ -80,7 +118,7 @@ try {
       name: title, categoryId: categories.get(cat), slug: key, status: 'active',
       description: title + ' · ' + unit + ' · ' + cat,
       variants: [{ sku: id, name: unit, price: String(price) }],
-      images: pics.map((_, fileIndex) => ({ fileIndex }))
+      images: gallery(id, pics.map((_, fileIndex) => ({ fileIndex })))
     });
     const files = await Promise.all(pics.map(async pic => ({
       buffer: await readFile(resolve(root, pic)), mimetype: 'image/webp'
@@ -91,5 +129,5 @@ try {
     if (++created % 10 === 0) console.log('Imported', created);
   }
   console.log({ categories: new Set(categories.values()).size, shops: shops.length,
-    products: skus.size, created, images, uploaded });
+    products: skus.size, created, images, uploaded, refreshed });
 } finally { await db.onModuleDestroy(); }

@@ -122,7 +122,9 @@ $env:MUANE_ASSETS = 'D:\Mua Ne'
 pnpm.cmd seed
 ```
 
-Script nhóm 36 ngành hàng thành 10 danh mục, tạo 3 shop đã duyệt. Tên hiển thị lấy từ `title`, SKU từ `id`, tên phân loại từ `unit`, giá từ `price`. Tra `pics[position]` theo SKU trong JSON gốc. Script kiểm tra tên thư mục theo SKU và tên đã bỏ dấu, thứ tự 01–05 và file chính `01-Anh-chinh.webp`, báo SKU thiếu hoặc mơ hồ trước khi ghi. Sản phẩm có slug seed đã tồn tại trong cùng shop được bỏ qua để giữ các chỉnh sửa và tránh upload lặp.
+Script nhóm 36 ngành hàng thành 10 danh mục, tạo 3 shop đã duyệt. Tên hiển thị lấy từ `title`, SKU từ `id`, tên phân loại từ `unit`, giá từ `price`. Script kiểm tra tên thư mục theo SKU, tên đã bỏ dấu, thứ tự 01–05 và file `01-Anh-chinh.webp`, báo SKU thiếu hoặc mơ hồ trước khi ghi. Với một số đồ dùng, seed đưa ảnh trong bối cảnh sử dụng lên đầu và giữ đủ năm ảnh của cùng SKU. Mặc định, script bỏ qua các sản phẩm đã có trong cùng shop.
+
+Nếu đã nhập bộ GĐ2 cũ, có thể chạy `pnpm.cmd seed --refresh-covers` khi các ứng dụng đã dừng và các container đang chạy. Lệnh chỉ đổi thứ tự ảnh của mẫu gốc chưa chỉnh sửa nếu ảnh đầu vẫn khớp với file 01. Sau khi khởi động lại ứng dụng, sự kiện Catalog sẽ cập nhật chỉ mục. Ba ảnh minh họa danh mục và nguồn ảnh được ghi trong [tài liệu giao diện](docs/qa/gd3.md#ảnh-chụp-từ-edge).
 
 Mở terminal thứ hai, thêm shim như trên nếu cần. Web dùng đúng địa chỉ 127.0.0.1 để cookie cùng site với gateway.
 
@@ -178,7 +180,7 @@ Dừng các tiến trình Node bằng Ctrl+C ở từng terminal. Dùng `pnpm.cm
 
 ## Kiểm tra
 
-[Biên bản kiểm thử GĐ3 và ba ảnh chụp Edge](docs/qa/gd3.md)
+[Biên bản kiểm thử GĐ3 và ảnh chụp Edge trên máy tính, điện thoại](docs/qa/gd3.md)
 
 ```powershell
 pnpm.cmd lint
@@ -207,7 +209,7 @@ pnpm.cmd reindex
 pnpm.cmd buyer:check --outage
 ```
 
-Kiểm tra ở 1440 × 960 và 390 × 844, dùng bàn phím chọn gợi ý, kiểm tra bộ lọc khi tải lại và tiến/lùi, ảnh, biến thể và kết quả rỗng. Cờ `--outage` kiểm tra tìm kiếm bị gián đoạn và nút thử lại bằng cách dừng rồi khởi động riêng Meilisearch. Ảnh mobile lưu vào thư mục tạm. Ảnh desktop ở [Trang chủ](docs/qa/gd3-home.jpg), [Kết quả](docs/qa/gd3-results.jpg), [Chi tiết](docs/qa/gd3-detail.jpg).
+Kiểm tra ở 1440 × 1050 và 390 × 844, dùng bàn phím chọn gợi ý, kiểm tra bộ lọc khi tải lại và tiến/lùi, ảnh, biến thể và kết quả rỗng. Cờ `--outage` kiểm tra tìm kiếm bị gián đoạn và nút thử lại bằng cách dừng rồi khởi động riêng Meilisearch. Sáu [ảnh chụp từ Edge](docs/qa/gd3.md#ảnh-chụp-từ-edge) nằm trong `docs/qa`. Khi có SP01, script chụp luồng tìm tai nghe. Khi chỉ có `seed:demo`, script dùng tranh Đà Lạt.
 
 ## Kiến trúc và giới hạn local
 
