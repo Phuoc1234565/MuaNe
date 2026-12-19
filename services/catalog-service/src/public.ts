@@ -81,6 +81,32 @@ export class PublicCatalog {
     });
   }
 
+  @Get('internal/inventory-products')
+  async stockProducts(@Query() query: unknown) {
+    const { after, id } = dto(publicCursor.extend({ id: z.uuid().optional() }), query);
+    return (await this.db.pool.query(
+      `SELECT p.id, p.shop_id AS "shopId", p.status='active' AS listed,
+         ARRAY(SELECT v.id FROM product_variants v WHERE v.product_id=p.id ORDER BY v.id) AS ids
+       FROM products p WHERE ($1::uuid IS NULL OR p.id>$1) AND ($2::uuid IS NULL OR p.id=$2)
+       ORDER BY p.id LIMIT 100`, [after, id])).rows;
+  }
+
+  @Post('internal/cart-variants')
+  async cartVariants(@Body() body: unknown, @Headers('x-request-id') requestId: string) {
+    const { ids } = dto(publicIds, body);
+    const { rows } = await this.db.pool.query(
+      `SELECT p.shop_id, p.id AS "productId", p.name, v.name AS variant, v.id AS "variantId",
+         coalesce(v.sale_price,v.price)::text AS price,
+         (SELECT url FROM product_images WHERE product_id=p.id AND position=0) AS image
+       FROM product_variants v JOIN products p ON p.id=v.product_id
+       WHERE v.id=ANY($1::uuid[]) AND p.status='active'`, [ids]);
+    const shops = await this.approved.lookup(rows.map(r => r.shop_id), requestId);
+    return rows.flatMap(({ shop_id, ...product }) => {
+      const shop = shops.get(shop_id);
+      return shop ? [{ ...product, shop }] : [];
+    });
+  }
+
   @Post('internal/public-products')
   @HttpCode(200)
   async verify(@Body() body: unknown, @Headers('x-request-id') requestId: string) {

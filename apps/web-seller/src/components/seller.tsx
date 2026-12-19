@@ -6,6 +6,7 @@ import type { Shop, Product } from '@muane/contracts';
 import { createApi } from '@/lib/api';
 import { slugify } from '@/lib/utils';
 import { Button } from './ui/button';
+import { StockPanel } from './stock-panel';
 import { ProductList } from './product-list';
 import { ProductEditor } from './product-editor';
 
@@ -24,7 +25,7 @@ function Brand() {
   </div>;
 }
 
-type View = 'loading' | 'login' | 'register' | 'open' | 'waiting' | 'list' | 'overview' | 'editor';
+type View = 'loading' | 'login' | 'register' | 'open' | 'waiting' | 'list' | 'overview' | 'editor' | 'inventory';
 
 export function Seller({ base }: { base: string }) {
   const [api] = useState(() => createApi(base));
@@ -38,6 +39,7 @@ export function Seller({ base }: { base: string }) {
   const mounted = useRef(false);
 
   function go(next: View) {
+    if (next !== 'inventory' && location.search) history.replaceState(null, '', '/');
     setView(next);
     setError('');
     setNotice('');
@@ -50,6 +52,13 @@ export function Seller({ base }: { base: string }) {
     if (shop?.status === 'approved') {
       const me = await api.request<{ role: string }>('/me');
       if (me.role !== 'seller') await api.refresh();
+      const id = new URLSearchParams(location.search).get('kho');
+      if (id) {
+        const result = await api.request<{ items: Product[] }>('/products?limit=50&q=' +
+          encodeURIComponent(new URLSearchParams(location.search).get('sku') ?? ''));
+        const product = result.items.find(p => p.id === id);
+        if (product) { setEditing(product); go('inventory'); return; }
+      }
       go('list');
     } else go(shop ? 'waiting' : 'open');
   }
@@ -148,6 +157,7 @@ export function Seller({ base }: { base: string }) {
     </aside>
     <main className="workspace">
       <header>
+        {view === 'inventory' && <h1>Sản phẩm</h1>}
         {view === 'editor' && <h1>{editing ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>}
         <button className="account" onClick={() => go('overview')}><span>{shop.name.charAt(0).toUpperCase()}</span>
           {shop.name}</button>
@@ -162,7 +172,13 @@ export function Seller({ base }: { base: string }) {
           <p className="muted break-all">Mã shop {shop.id}</p>
           <Button className="justify-self-start" onClick={() => go('list')}>Quản lý sản phẩm</Button>
         </section>}
-        {view === 'list' && <ProductList api={api} edit={edit} />}
+        {view === 'list' && <ProductList api={api} edit={edit} inventory={p => {
+          history.replaceState(null, '', '/?' + new URLSearchParams({ kho: p.id, sku: p.variants[0].sku }));
+          setEditing(p);
+          go('inventory');
+        }} />}
+        {view === 'inventory' && editing && <StockPanel api={api} product={editing}
+          back={() => go('list')} edit={() => edit(editing)}/>}
         {view === 'editor' && <ProductEditor api={api} product={editing} back={() => go('list')}
           saved={() => { go('list'); setNotice(editing ? 'Đã cập nhật sản phẩm.' : 'Đã thêm sản phẩm.'); }} />}
       </div>

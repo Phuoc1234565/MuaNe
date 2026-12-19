@@ -2,6 +2,7 @@ import { ArrowRight, ChevronRight, CircleAlert, LayoutGrid, Menu, SearchX, Store
 import type { ProductCard } from '@muane/contracts';
 import { detailUrl, vnd } from '@/lib/format';
 import { SearchBox } from './search-box';
+import { CartNav } from './cart-provider';
 import { Photo } from './photo';
 
 export function Header({ query = '' }: { query?: string }) {
@@ -13,6 +14,7 @@ export function Header({ query = '' }: { query?: string }) {
       <a className="categories-link" href="/#danh-muc"><Menu size={20}/>Danh mục</a>
       <SearchBox initial={query}/>
       <a className="browse" href="/tim-kiem"><LayoutGrid size={19}/>Tất cả sản phẩm</a>
+      <CartNav/>
     </div>
   </header>;
 }

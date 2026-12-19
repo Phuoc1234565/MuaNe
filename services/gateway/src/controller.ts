@@ -8,8 +8,14 @@ import { CurrentUser, dto, JwtGuard, Roles, RolesGuard } from '@muane/nest-commo
 import { IdentityClient } from './identity';
 import { LoginLimit } from './login-limit';
 
+// Local buyer and seller share a host. Cookies are not isolated by TCP port.
+function cookieName(res: Response) {
+  return res.req?.headers.origin === 'http://127.0.0.1:' + process.env.BUYER_PORT
+    ? 'muane_buyer_refresh' : 'muane_refresh';
+}
+
 export function setSession(res: Response, session: { accessToken: string; refreshToken: string }) {
-  res.cookie('muane_refresh', session.refreshToken, {
+  res.cookie(cookieName(res), session.refreshToken, {
     httpOnly: true, secure: process.env.COOKIE_SECURE !== 'false',
     sameSite: 'strict', path: '/auth/refresh', maxAge: refreshLifetimeSeconds * 1000
   });
@@ -36,7 +42,7 @@ export class GatewayController {
   @Post('auth/refresh')
   @HttpCode(200)
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const parsed = refresh.safeParse({ refreshToken: parse(req.headers.cookie ?? '').muane_refresh });
+    const parsed = refresh.safeParse({ refreshToken: parse(req.headers.cookie ?? '')[cookieName(res)] });
     if (!parsed.success) throw new UnauthorizedException();
     const session = await this.identity.rotate(parsed.data.refreshToken, String(res.getHeader('x-request-id')));
     return setSession(res, session);
@@ -45,9 +51,9 @@ export class GatewayController {
   @Post('auth/refresh/logout')
   @HttpCode(200)
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const parsed = refresh.safeParse({ refreshToken: parse(req.headers.cookie ?? '').muane_refresh });
+    const parsed = refresh.safeParse({ refreshToken: parse(req.headers.cookie ?? '')[cookieName(res)] });
     if (parsed.success) await this.identity.logout(parsed.data.refreshToken, String(res.getHeader('x-request-id')));
-    res.clearCookie('muane_refresh', { path: '/auth/refresh' });
+    res.clearCookie(cookieName(res), { path: '/auth/refresh' });
     return { ok: true };
   }
 

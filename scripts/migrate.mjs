@@ -6,7 +6,7 @@ execFileSync('docker', ['compose', '--env-file', '.env', '-f', 'infra/docker/doc
   'exec', '-T', 'postgres', 'psql', '-U', 'postgres', '-d', 'postgres',
   '-f', '/docker-entrypoint-initdb.d/02-commerce.sql'], { stdio: 'inherit' });
 
-for (const service of ['identity', 'shop', 'catalog']) {
+for (const service of ['identity', 'shop', 'catalog', 'inventory']) {
   const db = new ServiceDatabase(service);
   try {
     await db.migrate('services/' + service + '-service/migrations');

@@ -1,0 +1,67 @@
+.stock-actions, .back-products, .stock-heading, .stock-count, .stock-buttons, .stock-projection {
+  display: flex; align-items: center; gap: 12px;
+}
+.stock-actions { gap: 2px; }
+.stock-actions button svg { width: 23px; height: 23px; }
+.stock-panel { overflow-wrap: anywhere; }
+.back-products { margin: 0 4px 20px; font-weight: 500; }
+.stock-hero { display: flex; align-items: center; gap: 28px; padding: 17px 20px; margin-bottom: 18px; }
+.stock-hero img { width: 28%; height: clamp(138px,12vw,202px); object-fit: cover; border-radius: 18px; }
+.stock-hero .badge { margin-top: 13px; font-size: 16px; }
+.stock-hero button { margin-left: auto; font-size: 17px; }
+.stock-hero h1 { font-size: clamp(24px,2vw,32px); }
+.stock-heading, .stock-count, .stock-projection { justify-content: space-between; }
+.stock-heading { padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.stock-count { padding: 19px 0; font-size: .95em; }
+.stock-count b { font-size: 1.2em; padding-left: 12px; }
+.stock-panel table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: clamp(15px,1.15vw,19px); }
+.stock-panel thead th { background: #edf1f6; font-weight: 600; }
+.stock-panel th:first-child { text-align: left; width: 26%; border-radius: 11px 0 0 11px; }
+.stock-panel thead th:last-child { border-radius: 0 11px 11px 0; }
+.stock-panel th, .stock-panel td { padding: 13px 6px; text-align: center; }
+.stock-panel th:first-child { padding-left: 16px; }
+.stock-panel tbody :is(th,td) { border-bottom: 1px solid var(--line); padding-block: 19px; font-weight: 500; }
+.stock-panel tbody th { font-weight: 600; }
+.stock-panel small { display: block; font-size: 14px; color: #58657a; margin-top: 5px; font-weight: 400; }
+.in-stock, .no-stock { display: inline-block; min-width: 52px; padding: 4px 12px; border-radius: 8px; }
+.in-stock { background: #e6f9eb; color: #126336; }
+.no-stock { background: #fff3d9; color: #8c4700; }
+.stock-help { margin-top: 20px; font-size: 16px; color: #516079; }
+.stock-panel dialog { margin: auto; width: min(92vw,490px); border: none; padding: 26px;
+  border-radius: 20px; background: white; color: inherit; font-size: 17px; }
+.stock-panel dialog::backdrop { background: #09183380; }
+.stock-panel dialog form { display: grid; gap: 20px; }
+.stock-target p { color: #4a5870; margin-top: 5px; }
+.stock-projection { padding: 14px; background: #f1f5fa; border-radius: 10px; }
+.stock-buttons { justify-content: flex-end; }
+@media (max-width: 1120px) {
+  .stock-grid { padding: 16px; }
+  .stock-panel table button { padding: 9px; }
+  .stock-panel table button svg { display: none; }
+  .stock-hero { gap: 16px; }
+}
+@media (max-width: 780px) {
+  .stock-actions { grid-area: 1 / 2; }
+  .stock-panel .panel { padding: 14px; }
+  .stock-hero { flex-wrap: wrap; gap: 12px; }
+  .stock-hero img { width: 30%; height: 92px; border-radius: 10px; }
+  .stock-hero div { flex: 1; }
+  .stock-hero h1, .stock-heading h2 { font-size: 19px; }
+  .stock-hero button { width: 100%; min-height: 39px; font-size: 15px; }
+  .stock-hero .badge { font-size: 12px; margin-top: 7px; }
+  .stock-count, .stock-help { font-size: 14px; }
+  .stock-panel table, .stock-panel tbody { display: block; }
+  .stock-panel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stock-panel tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; align-items: center;
+    padding-block: 15px; border-top: 1px solid var(--line); }
+  .stock-panel tbody :is(th,td) { padding: 0; border: 0; }
+  .stock-panel tbody th:first-child { grid-column: span 2; width: auto; }
+  .stock-panel td:nth-child(2) { text-align: right; }
+  .stock-panel [data-title]::before { display: block; content: attr(data-title); color: #59647b; font-size: 13px; margin-bottom: 4px; }
+  .stock-panel td:last-child { grid-column: 1/-1; }
+  .stock-panel td:last-child button { width: 100%; }
+  .stock-panel table button svg { display: block; }
+  .stock-panel dialog { padding: 20px; font-size: 16px; }
+  .stock-panel dialog form { gap: 16px; }
+  .stock-buttons button { padding: 8px 13px; }
+}

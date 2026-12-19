@@ -1,10 +1,10 @@
 # GĐ3 · Tìm kiếm và giao diện người mua
 
-Mỗi sơ đồ có một tệp SVG gốc và một bản PNG xuất cùng kích thước. SVG giữ chữ, đường nối và nhóm đối tượng riêng để có thể chỉnh sửa. Các mô hình GĐ2 về [duyệt shop, schema và outbox](gd2-shop-catalog.md) vẫn là cơ sở của luồng ghi.
+Các mô hình GĐ2 về [duyệt shop, schema và outbox](gd2-shop-catalog.md) vẫn là cơ sở của luồng ghi.
 
 ## 1. Kiến trúc thành phần
 
-[Xem PNG](images/gd3-01-kien-truc.png) · [Chỉnh sửa SVG](images/gd3-01-kien-truc.svg)
+[Xem PNG](images/gd3-01-kien-truc.png)
 
 ![Gateway phân luồng từ Web Buyer đến Search và Catalog.](images/gd3-01-kien-truc.png)
 
@@ -12,7 +12,7 @@ Mỗi sơ đồ có một tệp SVG gốc và một bản PNG xuất cùng kích
 
 ## 2. Chức năng và quyền truy cập
 
-[Xem PNG](images/gd3-02-phan-quyen.png) · [Chỉnh sửa SVG](images/gd3-02-phan-quyen.svg)
+[Xem PNG](images/gd3-02-phan-quyen.png)
 
 ![Khách xem và tìm sản phẩm. Người bán quản lý hàng của mình. Admin duyệt qua API.](images/gd3-02-phan-quyen.png)
 
@@ -20,7 +20,7 @@ Mỗi sơ đồ có một tệp SVG gốc và một bản PNG xuất cùng kích
 
 ## 3. Hành trình người mua
 
-[Xem PNG](images/gd3-03-hanh-trinh.png) · [Chỉnh sửa SVG](images/gd3-03-hanh-trinh.svg)
+[Xem PNG](images/gd3-03-hanh-trinh.png)
 
 ![Tìm từ trang chủ, duyệt gợi ý, thay đổi bộ lọc, xử lý lỗi hoặc mở chi tiết.](images/gd3-03-hanh-trinh.png)
 
@@ -30,7 +30,7 @@ Mỗi sơ đồ có một tệp SVG gốc và một bản PNG xuất cùng kích
 
 ## 4. Dữ liệu gốc và chỉ mục
 
-[Xem PNG](images/gd3-04-du-lieu.png) · [Chỉnh sửa SVG](images/gd3-04-du-lieu.svg)
+[Xem PNG](images/gd3-04-du-lieu.png)
 
 ![Quan hệ giữa các bảng Shop, Catalog và cách ánh xạ sang chỉ mục products.](images/gd3-04-du-lieu.png)
 
@@ -42,7 +42,7 @@ Mỗi sơ đồ có một tệp SVG gốc và một bản PNG xuất cùng kích
 
 ## 5. Đồng bộ sự kiện
 
-[Xem PNG](images/gd3-05-dong-bo.png) · [Chỉnh sửa SVG](images/gd3-05-dong-bo.svg)
+[Xem PNG](images/gd3-05-dong-bo.png)
 
 ![Catalog lưu outbox cùng sản phẩm, RabbitMQ xác nhận phát tin, Search xác nhận sau khi cập nhật chỉ mục.](images/gd3-05-dong-bo.png)
 
@@ -52,7 +52,7 @@ Mỗi sơ đồ có một tệp SVG gốc và một bản PNG xuất cùng kích
 
 ## 6. Truy vấn và xác minh
 
-[Xem PNG](images/gd3-06-truy-van.png) · [Chỉnh sửa SVG](images/gd3-06-truy-van.svg)
+[Xem PNG](images/gd3-06-truy-van.png)
 
 ![Search xác minh ID qua Catalog và Shop. Chi tiết đi qua Catalog dù Meilisearch gặp lỗi.](images/gd3-06-truy-van.png)
 
@@ -62,7 +62,7 @@ Khi chỉ mục chậm, sản phẩm mới hoặc vừa đổi giá có thể ch
 
 ## 7. Trạng thái đồng bộ và khôi phục
 
-[Xem PNG](images/gd3-07-khoi-phuc.png) · [Chỉnh sửa SVG](images/gd3-07-khoi-phuc.svg)
+[Xem PNG](images/gd3-07-khoi-phuc.png)
 
 ![Retry có giới hạn, hàng đợi lỗi và các bước đối soát thủ công hoặc theo lịch.](images/gd3-07-khoi-phuc.png)
 
@@ -74,7 +74,7 @@ Sau khi khắc phục nguồn lỗi, chạy `pnpm.cmd reindex` khi backend đang
 
 ## 8. Triển khai local
 
-[Xem PNG](images/gd3-08-trien-khai.png) · [Chỉnh sửa SVG](images/gd3-08-trien-khai.svg)
+[Xem PNG](images/gd3-08-trien-khai.png)
 
 ![Edge truy cập web trên Windows, các backend chạy bằng Node.js và hạ tầng chạy bằng Docker Compose.](images/gd3-08-trien-khai.png)
 

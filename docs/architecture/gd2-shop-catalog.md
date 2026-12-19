@@ -1,10 +1,10 @@
 # GĐ2 · Shop và Catalog
 
-Các tệp SVG chứa bố cục và chữ có thể chỉnh sửa. Mỗi PNG được xuất từ SVG cùng tên. Ba khối Mermaid bên dưới mô tả luồng và quan hệ trong mã nguồn.
+Ba khối Mermaid bên dưới mô tả luồng và quan hệ trong mã nguồn.
 
 ## 1. Mở shop và kiểm tra quyền
 
-[Xem PNG](images/gd2-01-mo-va-duyet-shop.png) · [Chỉnh sửa SVG](images/gd2-01-mo-va-duyet-shop.svg)
+[Xem PNG](images/gd2-01-mo-va-duyet-shop.png)
 
 Gateway xác thực JWT RS256. Shop lấy chủ sở hữu từ `sub` và khóa dòng khi duyệt. Lần duyệt tiếp theo trả về shop đã duyệt. Nếu cấp vai trò thành công nhưng giao dịch Shop thất bại, Catalog vẫn chặn shop đang chờ duyệt. Admin có thể thử lại an toàn.
 
@@ -31,7 +31,7 @@ flowchart TD
 
 ## 2. Hai cơ sở dữ liệu
 
-[Xem PNG](images/gd2-02-erd-shop-catalog.png) · [Chỉnh sửa SVG](images/gd2-02-erd-shop-catalog.svg)
+[Xem PNG](images/gd2-02-erd-shop-catalog.png)
 
 `shops` nằm trong `shop_db`. Năm bảng còn lại nằm trong `catalog_db`. Đường nét đứt từ `shops` biểu diễn tham chiếu logic qua `products.shop_id`, không có khóa ngoại hay phép JOIN liên database. `aggregate_id` giúp truy vết sự kiện. Ảnh có `position = 0` là ảnh đại diện.
 
@@ -109,7 +109,7 @@ erDiagram
 
 ## 3. Lưu sản phẩm và chuyển sự kiện
 
-[Xem PNG](images/gd2-03-outbox-rabbitmq.png) · [Chỉnh sửa SVG](images/gd2-03-outbox-rabbitmq.svg)
+[Xem PNG](images/gd2-03-outbox-rabbitmq.png)
 
 MinIO chỉ lưu ảnh. PostgreSQL lưu thông tin ảnh và sự kiện. Nếu ghi ảnh thất bại, Catalog rollback giao dịch. Khi giao dịch lỗi, Catalog cố gắng xóa object vừa tải chưa được tham chiếu.
 

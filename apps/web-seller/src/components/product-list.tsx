@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, ImageIcon, Pencil, Plus, Search } from 'lucide-react';
+import { Boxes, ChevronLeft, ChevronRight, ImageIcon, Pencil, Plus, Search } from 'lucide-react';
 import type { Product, ProductPage } from '@muane/contracts';
 import type { Api } from '@/lib/api';
 import { price, statuses } from '@/lib/utils';
 import { Button } from './ui/button';
 import { SellerImage } from './seller-image';
 
-export function ProductList({ api, edit }: { api: Api; edit: (product?: Product) => void }) {
+export function ProductList({ api, edit, inventory }: { api: Api; inventory: (product: Product) => void; edit: (product?: Product) => void }) {
   const [data, setData] = useState<ProductPage>();
   const [page, setPage] = useState(1);
   const [q, setQ] = useState('');
@@ -62,8 +62,12 @@ export function ProductList({ api, edit }: { api: Api; edit: (product?: Product)
                 <span className="amount">{price(amount)}</span>
                 <span className="variant-count">{item.variants.length}<span> phân loại</span></span>
                 <span className={'badge ' + item.status}>{statuses[item.status]}</span>
-                <Button variant="ghost" size="icon" aria-label={'Sửa ' + item.name} disabled={item.status === 'banned'}
-                  onClick={() => edit(item)}><Pencil /></Button>
+                <div className="stock-actions">
+                  <Button variant="ghost" size="icon" aria-label={'Sửa ' + item.name} disabled={item.status === 'banned'}
+                    onClick={() => edit(item)}><Pencil /></Button>
+                  <Button variant="ghost" size="icon" aria-label={'Tồn kho ' + item.name} title="Tồn kho"
+                    disabled={item.status === 'banned'} onClick={() => inventory(item)}><Boxes /></Button>
+                </div>
               </article>;
             })}
             <footer className="flex items-center justify-between gap-2">

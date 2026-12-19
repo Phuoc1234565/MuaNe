@@ -31,5 +31,6 @@ jobs:
       # The auth smoke deliberately exhausts this IP's one-minute Redis login budget.
       - run: sleep 61
       - run: pnpm integration --meili-outage
+      - run: pnpm gd4:check
       - if: always() && hashFiles('.env') != ''
         run: pnpm infra down

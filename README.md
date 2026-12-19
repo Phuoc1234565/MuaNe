@@ -1,4 +1,6 @@
-# MuaNè · GĐ3
+# MuaNè · GĐ4
+
+[Giỏ hàng và tồn kho · Chạy thử, sơ đồ, ảnh giao diện và nghiệm thu GĐ4](docs/gd4/README.md)
 
 Monorepo TypeScript chạy local với Node.js 24, pnpm 10.32.1, Turborepo và Docker Desktop (Linux containers). Chạy các lệnh PowerShell dưới đây từ thư mục gốc.
 
@@ -10,26 +12,26 @@ Khách có thể tìm và xem sản phẩm công khai mà không cần tài kho�
 
 ![Kiến trúc tìm kiếm và xem sản phẩm](docs/architecture/images/gd3-01-kien-truc.png)
 
-| Sơ đồ | Bản xem | Nguồn chỉnh sửa |
-| --- | --- | --- |
-| Kiến trúc thành phần | [PNG](docs/architecture/images/gd3-01-kien-truc.png) | [SVG](docs/architecture/images/gd3-01-kien-truc.svg) |
-| Chức năng theo vai trò | [PNG](docs/architecture/images/gd3-02-phan-quyen.png) | [SVG](docs/architecture/images/gd3-02-phan-quyen.svg) |
-| Hành trình người mua | [PNG](docs/architecture/images/gd3-03-hanh-trinh.png) | [SVG](docs/architecture/images/gd3-03-hanh-trinh.svg) |
-| Dữ liệu và chỉ mục | [PNG](docs/architecture/images/gd3-04-du-lieu.png) | [SVG](docs/architecture/images/gd3-04-du-lieu.svg) |
-| Đồng bộ sự kiện | [PNG](docs/architecture/images/gd3-05-dong-bo.png) | [SVG](docs/architecture/images/gd3-05-dong-bo.svg) |
-| Truy vấn và xác minh | [PNG](docs/architecture/images/gd3-06-truy-van.png) | [SVG](docs/architecture/images/gd3-06-truy-van.svg) |
-| Trạng thái và khôi phục | [PNG](docs/architecture/images/gd3-07-khoi-phuc.png) | [SVG](docs/architecture/images/gd3-07-khoi-phuc.svg) |
-| Triển khai local | [PNG](docs/architecture/images/gd3-08-trien-khai.png) | [SVG](docs/architecture/images/gd3-08-trien-khai.svg) |
+| Sơ đồ | Bản xem |
+| --- | --- |
+| Kiến trúc thành phần | [PNG](docs/architecture/images/gd3-01-kien-truc.png) |
+| Chức năng theo vai trò | [PNG](docs/architecture/images/gd3-02-phan-quyen.png) |
+| Hành trình người mua | [PNG](docs/architecture/images/gd3-03-hanh-trinh.png) |
+| Dữ liệu và chỉ mục | [PNG](docs/architecture/images/gd3-04-du-lieu.png) |
+| Đồng bộ sự kiện | [PNG](docs/architecture/images/gd3-05-dong-bo.png) |
+| Truy vấn và xác minh | [PNG](docs/architecture/images/gd3-06-truy-van.png) |
+| Trạng thái và khôi phục | [PNG](docs/architecture/images/gd3-07-khoi-phuc.png) |
+| Triển khai local | [PNG](docs/architecture/images/gd3-08-trien-khai.png) |
 
 ### Sơ đồ GĐ2
 
 [Duyệt shop, hai database và luồng outbox](docs/architecture/gd2-shop-catalog.md)
 
-| Sơ đồ | Ảnh PNG | Nguồn SVG |
-| --- | --- | --- |
-| Mở và duyệt shop | [Mở PNG](docs/architecture/images/gd2-01-mo-va-duyet-shop.png) | [Mở SVG](docs/architecture/images/gd2-01-mo-va-duyet-shop.svg) |
-| Quan hệ dữ liệu Shop và Catalog | [Mở PNG](docs/architecture/images/gd2-02-erd-shop-catalog.png) | [Mở SVG](docs/architecture/images/gd2-02-erd-shop-catalog.svg) |
-| Lưu sản phẩm và phát sự kiện | [Mở PNG](docs/architecture/images/gd2-03-outbox-rabbitmq.png) | [Mở SVG](docs/architecture/images/gd2-03-outbox-rabbitmq.svg) |
+| Sơ đồ | Ảnh PNG |
+| --- | --- |
+| Mở và duyệt shop | [Mở PNG](docs/architecture/images/gd2-01-mo-va-duyet-shop.png) |
+| Quan hệ dữ liệu Shop và Catalog | [Mở PNG](docs/architecture/images/gd2-02-erd-shop-catalog.png) |
+| Lưu sản phẩm và phát sự kiện | [Mở PNG](docs/architecture/images/gd2-03-outbox-rabbitmq.png) |
 
 ## Khởi động lần đầu
 
@@ -77,6 +79,7 @@ Mở [trang chủ](http://127.0.0.1:3200) trong Edge. Seed nhỏ `pnpm.cmd seed:
 | gateway | 3000 | Điểm vào của hai web |
 | identity-service / shop-service | 3001 / 3002 | Xác thực, chủ sở hữu và duyệt shop |
 | catalog-service / search-service | 3003 / 3004 | Dữ liệu gốc, ảnh và tìm kiếm |
+| cart-service / inventory-service | 3005 / 3006 | Giỏ tài khoản, số tồn và giữ hàng nội bộ |
 
 Gateway có các API dành cho khách sau đây. Mọi trang dùng URL để lưu trạng thái, render động và gọi API với `no-store`. Chưa dùng ISR vì không có cách thu hồi ngay mọi trang đã lưu khi hàng bị ẩn hoặc shop bị đình chỉ.
 
@@ -85,7 +88,7 @@ Gateway có các API dành cho khách sau đây. Mọi trang dùng URL để lư
 - Giá thẻ, lọc và sắp xếp dùng giá thấp nhất trong các biến thể, ưu tiên `salePrice` trên từng biến thể rồi mới dùng `price`. Giữ nguyên chuỗi số khi truyền qua HTTP. Trong chỉ mục, tách thương và dư khi chia cho 1.000.000 để so sánh chính xác cả giá vượt giới hạn số nguyên an toàn của JavaScript.
 - Search lấy ID ứng viên rồi xác minh qua Catalog và Shop theo lô 100. Tổng, phân trang và nội dung được tính từ dữ liệu đã xác minh. Sắp xếp dùng ID để phân xử khi bằng nhau. Lỗi dịch vụ hoặc lỗi xác minh trả 503 và cho thử lại. Với quy mô local, mỗi truy vấn kiểm tra tối đa 10.000 ứng viên, vượt mức này trả lỗi để tránh công bố tổng thiếu. Khi chỉ mục đang cập nhật, có thể tạm thiếu sản phẩm vừa được tạo hoặc vừa đổi giá.
 
-Tài liệu kế hoạch trên máy là `MuaNe(1).md`. So với mục 4.11 và GĐ3, code hiện có một danh mục trên mỗi sản phẩm, dùng REST nội bộ có xác thực thay cho gRPC, nhận cả `product.created` và `product.updated` kèm snapshot. GĐ3 chưa có đánh giá thật nên hoãn lọc số sao. Giỏ hàng, giữ tồn kho, đơn hàng và thanh toán nằm ngoài phạm vi.
+Tài liệu kế hoạch trên máy là `MuaNe(1).md`. So với mục 4.11 và GĐ3, code hiện có một danh mục trên mỗi sản phẩm, dùng REST nội bộ có xác thực thay cho gRPC, nhận cả `product.created` và `product.updated` kèm snapshot. GĐ3 chưa có đánh giá thật nên hoãn lọc số sao. GĐ4 bổ sung giỏ hàng và giữ tồn kho. Đơn hàng và thanh toán thuộc GĐ5.
 
 ## Đồng bộ tìm kiếm
 

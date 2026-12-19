@@ -6,6 +6,8 @@ import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import '@fontsource/be-vietnam-pro/800.css';
 import './globals.css';
+import './cart.css';
+import { CartProvider } from '@/components/cart-provider';
 import { Navigation } from '@/components/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +24,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="vi"><body>
     <Navigation />
     <a className="skip" href="#noi-dung">Đến nội dung chính</a>
-    {children}
+    <CartProvider base={'http://127.0.0.1:' + (process.env.GATEWAY_PORT || '3000')}>{children}</CartProvider>
   </body></html>;
 }

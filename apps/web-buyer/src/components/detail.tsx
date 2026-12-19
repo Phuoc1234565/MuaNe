@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Expand, Store, X } from 'lucide-react';
 import type { PublicProduct } from '@muane/contracts';
 import { searchUrl, vnd } from '@/lib/format';
+import { AddToCart } from './basket';
 import { Photo } from './photo';
 
 function Gallery({ images, name }: Pick<PublicProduct, 'images' | 'name'>) {
@@ -66,6 +67,7 @@ export function Detail({ item }: { item: PublicProduct }) {
         {Object.entries(selected.attributes).map(([field, value]) =>
           <div key={field}><dt>{field}</dt><dd>{value}</dd></div>)}
       </dl>}
+      <AddToCart key={selected.id} variantId={selected.id}/>
       <div className="description">
         <h2>Mô tả sản phẩm</h2>
         <p>{item.description || 'Cửa hàng chưa bổ sung mô tả.'}</p>

@@ -27,10 +27,18 @@ export function start(output) {
       'CATALOG_PORT', 'SHOP_PORT', 'POSTGRES_PORT', 'CATALOG_DB_PASSWORD', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD',
       'MINIO_PORT', 'MINIO_ACCESS_KEY', 'MINIO_SECRET_KEY', 'MINIO_BUCKET'
     ], output),
-    launch('search-service', [
-      'SEARCH_PORT', 'CATALOG_PORT', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD', 'MEILI_PORT', 'MEILI_MASTER_KEY'
+    launch('inventory-service', [
+      'INVENTORY_PORT', 'POSTGRES_PORT', 'INVENTORY_DB_PASSWORD', 'CATALOG_PORT', 'RESERVATION_TTL_SECONDS',
+      'RABBITMQ_PORT', 'RABBITMQ_PASSWORD'
     ], output),
+    launch('cart-service', [
+      'CART_PORT', 'CATALOG_PORT', 'INVENTORY_PORT', 'REDIS_PORT', 'REDIS_PASSWORD'
+    ], output),
+    ...(process.env.WITHOUT_SEARCH === '1' ? [] : [launch('search-service', [
+      'SEARCH_PORT', 'CATALOG_PORT', 'RABBITMQ_PORT', 'RABBITMQ_PASSWORD', 'MEILI_PORT', 'MEILI_MASTER_KEY'
+    ], output)]),
     launch('gateway', [
+      'BUYER_PORT', 'CART_PORT', 'INVENTORY_PORT', 'WITHOUT_SEARCH',
       'GATEWAY_PORT', 'IDENTITY_PORT', 'SHOP_PORT', 'CATALOG_PORT', 'SELLER_PORT',
       'REDIS_PORT', 'REDIS_PASSWORD', 'COOKIE_SECURE', 'SEARCH_PORT'
     ], output)

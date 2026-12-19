@@ -13,3 +13,11 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='catalog_db') \gexec
 REVOKE ALL ON DATABASE shop_db, catalog_db FROM PUBLIC;
 GRANT CONNECT ON DATABASE shop_db TO shop_user;
 GRANT CONNECT ON DATABASE catalog_db TO catalog_user;
+
+\getenv inventory_password INVENTORY_DB_PASSWORD
+SELECT format('CREATE ROLE inventory_user LOGIN PASSWORD %L', :'inventory_password')
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='inventory_user') \gexec
+SELECT 'CREATE DATABASE inventory_db OWNER inventory_user'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='inventory_db') \gexec
+REVOKE ALL ON DATABASE inventory_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE inventory_db TO inventory_user;

@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import type { Request } from 'express';
-import { type Principal, maxBytes, maxImages, productInput, shop } from '@muane/contracts';
+import { type Principal, maxBytes, maxImages, productInput, publicIds, shop } from '@muane/contracts';
 import { dto, internal, InternalGuard, JwtGuard, RolesGuard, Roles, ServiceDatabase } from '@muane/nest-common';
 import { Media, type Upload } from './media';
 import { Products } from './products';
@@ -57,6 +57,16 @@ export class CatalogController {
   @Get('products')
   list(@Req() req: SellerRequest, @Query() query: unknown) {
     return this.products.list(req.shopId, query);
+  }
+
+  @Post('internal/owned-variants')
+  async owned(@Req() req: SellerRequest, @Body() body: unknown) {
+    const { ids } = dto(publicIds, body);
+    const matches = await this.db.pool.query(
+      `SELECT v.id,p.id AS "productId",p.status='active' AS listed FROM product_variants v JOIN products p ON p.id=v.product_id
+       WHERE p.shop_id=$1 AND v.id=ANY($2::uuid[]) AND p.status <> 'banned'`, [req.shopId, ids]);
+    if (matches.rowCount !== ids.length) throw new ForbiddenException('SKU không thuộc shop hoặc đã bị khóa.');
+    return { shopId: req.shopId, variants: matches.rows };
   }
 
   @Post('products')
