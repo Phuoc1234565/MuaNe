@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 import { Body, Controller, Delete, Get, Headers, Module, Param, Post, Put, UseGuards } from '@nestjs/common';
+import { z } from 'zod';
 import { NestFactory } from '@nestjs/core';
 import { cartLine, merge, type Principal, quote, removeLine } from '@muane/contracts';
 import {
@@ -10,6 +11,15 @@ import { Cart, quoteCart } from './cart';
 @Controller('cart')
 @UseGuards(InternalGuard)
 class GuestController {
+  constructor(private cart: Cart) {}
+
+  @Post('consume')
+  consume(@Body() body: unknown) {
+    const data = dto(z.strictObject({ userId: z.uuid(), checkoutId: z.uuid(),
+      items: z.array(cartLine.extend({ generation: z.uuid() })).min(1).max(100) }), body);
+    return this.cart.consume(data.userId, data.checkoutId, data.items);
+  }
+
   @Post('quote')
   view(@Body() body: unknown, @Headers('x-request-id') rid: string) {
     return quoteCart(dto(quote, body).items, rid);

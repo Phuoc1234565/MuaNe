@@ -21,3 +21,19 @@ SELECT 'CREATE DATABASE inventory_db OWNER inventory_user'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='inventory_db') \gexec
 REVOKE ALL ON DATABASE inventory_db FROM PUBLIC;
 GRANT CONNECT ON DATABASE inventory_db TO inventory_user;
+
+\getenv order_password ORDER_DB_PASSWORD
+SELECT format('CREATE ROLE order_user LOGIN PASSWORD %L', :'order_password')
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='order_user') \gexec
+SELECT 'CREATE DATABASE order_db OWNER order_user'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='order_db') \gexec
+REVOKE ALL ON DATABASE order_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE order_db TO order_user;
+
+\getenv payment_password PAYMENT_DB_PASSWORD
+SELECT format('CREATE ROLE payment_user LOGIN PASSWORD %L', :'payment_password')
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='payment_user') \gexec
+SELECT 'CREATE DATABASE payment_db OWNER payment_user'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='payment_db') \gexec
+REVOKE ALL ON DATABASE payment_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE payment_db TO payment_user;

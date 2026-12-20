@@ -7,6 +7,7 @@ import '@fontsource/be-vietnam-pro/700.css';
 import '@fontsource/be-vietnam-pro/800.css';
 import './globals.css';
 import './cart.css';
+import './orders.css';
 import { CartProvider } from '@/components/cart-provider';
 import { Navigation } from '@/components/navigation';
 

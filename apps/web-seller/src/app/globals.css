@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./stock.css";
+@import "./orders.css";
 
 @theme {
   --color-primary: #11213e;

@@ -113,7 +113,11 @@ export function Basket() {
       <p><span>Tiền hàng đủ tồn</span><b>{vnd(String(subtotal))}</b></p>
       {view.items.some(i => selected(i) && i.status !== 'ok') && <small>Dòng có cảnh báo chưa được tính vào tạm tính.</small>}
       <p className="subtotal">Tạm tính <strong>{vnd(String(subtotal))}</strong></p>
-      <button className="button" disabled>Mua hàng · Chưa hỗ trợ</button>
+      <button className="button" disabled={busy || !count || view.items.some(i => selected(i) && i.status!=='ok')}
+        onClick={() => {
+          if (!account) return signIn();
+          location.assign('/thanh-toan?ids='+view.items.filter(selected).map(i=>i.variantId).join(','));
+        }}>Mua hàng</button>
       <small>Thêm vào giỏ chưa giữ hàng. Giá và tồn kho có thể thay đổi.</small>
     </aside>}
   </main>;

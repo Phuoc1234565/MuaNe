@@ -2,6 +2,9 @@ import 'reflect-metadata';
 import { Body, Controller, Headers, Module, Post, Req, UseGuards } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { Request } from 'express';
+import { Groups } from './groups';
+import { SagaInbox } from '@muane/nest-common';
+import { group } from '@muane/contracts';
 import { z } from 'zod';
 import { publicIds, reference, reserve, restock } from '@muane/contracts';
 import {
@@ -45,7 +48,13 @@ class SellerInventory {
 @Controller('internal')
 @UseGuards(InternalGuard)
 class InternalInventory {
-  constructor(private readonly inventory: Inventory) {}
+  constructor(private readonly inventory: Inventory, private groups: Groups) {}
+
+  @Post('group')
+  group(@Body() body: unknown) {
+    const data = dto(group.extend({ action: z.enum(['status','outcome','release','return']) }), body);
+    return this.groups.inspect(data, data.action);
+  }
 
   @Post('availability')
   async available(@Body() body: unknown) {
@@ -70,12 +79,14 @@ class InternalInventory {
 @Module({
   controllers: [HealthController, SellerInventory, InternalInventory],
   providers: [
-    InternalGuard, JwtGuard, RolesGuard, Inventory, ExpiryWorker, CatalogConsumer, StockSync, InventoryOutbox,
+    InternalGuard, JwtGuard, RolesGuard, Inventory, ExpiryWorker, CatalogConsumer, StockSync, InventoryOutbox, Groups,
+    { provide: SagaInbox, inject: [ServiceDatabase, Groups],
+      useFactory: (db: ServiceDatabase, groups: Groups) => new SagaInbox(db, 'inventory', (c,e) => groups.command(c,e)) },
     { provide: ServiceDatabase, useFactory: () => new ServiceDatabase('inventory') },
     {
-      provide: CHECKS, inject: [ServiceDatabase, CatalogConsumer],
-      useFactory: (db: ServiceDatabase, consumer: CatalogConsumer) => ({
-        rabbitmq: async () => { if (!consumer.ready) throw new Error(); },
+      provide: CHECKS, inject: [ServiceDatabase, CatalogConsumer, SagaInbox],
+      useFactory: (db: ServiceDatabase, consumer: CatalogConsumer, inbox: SagaInbox) => ({
+        rabbitmq: async () => { if (!consumer.ready || !inbox.ready) throw new Error(); },
         postgres: () => db.pool.query('SELECT 1 FROM stocks, reservations, stock_movements, outbox_events, processed_events LIMIT 0')
       })
     }

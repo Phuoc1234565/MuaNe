@@ -7,7 +7,7 @@ import { required } from './http';
 export class ServiceDatabase implements OnModuleDestroy {
   readonly pool: Pool;
 
-  constructor(name: 'shop' | 'catalog' | 'identity' | 'inventory') {
+  constructor(name: 'shop' | 'catalog' | 'identity' | 'inventory' | 'order' | 'payment') {
     this.pool = new Pool({
       host: '127.0.0.1', port: Number(required('POSTGRES_PORT')),
       database: name + '_db', user: name + '_user', password: required(name.toUpperCase() + '_DB_PASSWORD'),

@@ -16,7 +16,7 @@ export const restock = removeLine.extend({ operationId: id, quantity: z.int().po
 export const reference = removeLine.extend({ orderId: id });
 export const reserve = reference.extend({ quantity });
 export const variantInfo = z.strictObject({
-  variantId: id, productId: id, name: z.string(), variant: z.string(), image: z.string().nullable(),
+  variantId: id, productId: id, sku: z.string().min(1), name: z.string(), variant: z.string(), image: z.string().nullable(),
   price: vnd, shop: z.strictObject({ id, name: z.string() })
 });
 export const stock = z.strictObject({

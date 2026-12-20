@@ -18,6 +18,8 @@
     "search:status": "node --env-file=.env scripts/search-status.mjs",
     "buyer:check": "node scripts/buyer-check.mjs",
     "seller": "node --env-file=.env scripts/seller.mjs",
+    "gd5:ui": "node --env-file=.env scripts/gd5-ui.mjs",
+    "gd5:check": "node --env-file=.env scripts/gd5-check.mjs",
     "gd4:check": "node --env-file=.env scripts/gd4-check.mjs",
     "gd4:ui": "node scripts/gd4-ui.mjs",
     "integration": "node --env-file=.env scripts/integration.mjs",

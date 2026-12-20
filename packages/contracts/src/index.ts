@@ -3,6 +3,7 @@ export * from './commerce';
 export * from './search';
 export * from './cart';
 export * from './inventory';
+export * from './orders';
 
 export const role = z.enum(['buyer', 'seller', 'admin']);
 export type Role = z.infer<typeof role>;

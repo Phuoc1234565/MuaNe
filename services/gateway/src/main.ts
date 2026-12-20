@@ -6,12 +6,13 @@ import { GatewayController } from './controller';
 import { IdentityClient } from './identity';
 import { LoginLimit } from './login-limit';
 import { CommerceController } from './commerce';
+import { OrderGateway } from './orders';
 import { CartGateway } from './cart';
 import { BuyerController } from './buyer';
 import { internal } from '@muane/nest-common';
 
 @Module({
-  controllers: [HealthController, GatewayController, CommerceController, BuyerController, CartGateway],
+  controllers: [HealthController, GatewayController, CommerceController, BuyerController, CartGateway, OrderGateway],
   providers: [
     IdentityClient, LoginLimit, JwtGuard, RolesGuard,
     {
@@ -21,6 +22,8 @@ import { internal } from '@muane/nest-common';
         shop: () => internal('SHOP_PORT', '/ready', '').then(r => r.json()),
         catalog: () => internal('CATALOG_PORT', '/ready', '').then(r => r.json()),
         cart: () => internal('CART_PORT', '/ready', '').then(r => r.json()),
+        order: () => internal('ORDER_PORT', '/ready', '').then(r => r.json()),
+        payment: () => internal('PAYMENT_PORT', '/ready', '').then(r => r.json()),
         inventory: () => internal('INVENTORY_PORT', '/ready', '').then(r => r.json()),
         ...(process.env.WITHOUT_SEARCH === '1' ? {} : {
           search: () => internal('SEARCH_PORT', '/ready', '').then(r => r.json())

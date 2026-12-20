@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CheckCircle2, Clock3, House, LogOut, RefreshCw, Store, Tag } from 'lucide-react';
+import { Package, CheckCircle2, Clock3, House, LogOut, RefreshCw, Store, Tag } from 'lucide-react';
 import type { Shop, Product } from '@muane/contracts';
 import { createApi } from '@/lib/api';
 import { slugify } from '@/lib/utils';
 import { Button } from './ui/button';
 import { StockPanel } from './stock-panel';
+import { ShopOrders } from './shop-orders';
 import { ProductList } from './product-list';
 import { ProductEditor } from './product-editor';
 
@@ -25,7 +26,7 @@ function Brand() {
   </div>;
 }
 
-type View = 'loading' | 'login' | 'register' | 'open' | 'waiting' | 'list' | 'overview' | 'editor' | 'inventory';
+type View = 'loading' | 'login' | 'register' | 'open' | 'waiting' | 'list' | 'overview' | 'editor' | 'inventory' | 'orders';
 
 export function Seller({ base }: { base: string }) {
   const [api] = useState(() => createApi(base));
@@ -39,7 +40,8 @@ export function Seller({ base }: { base: string }) {
   const mounted = useRef(false);
 
   function go(next: View) {
-    if (next !== 'inventory' && location.search) history.replaceState(null, '', '/');
+    if (next === 'orders' && !new URLSearchParams(location.search).has('don')) history.replaceState(null,'','/?don=');
+    if (next !== 'orders' && next !== 'inventory' && location.search) history.replaceState(null, '', '/');
     setView(next);
     setError('');
     setNotice('');
@@ -52,6 +54,7 @@ export function Seller({ base }: { base: string }) {
     if (shop?.status === 'approved') {
       const me = await api.request<{ role: string }>('/me');
       if (me.role !== 'seller') await api.refresh();
+      if (new URLSearchParams(location.search).has('don')) { go('orders'); return; }
       const id = new URLSearchParams(location.search).get('kho');
       if (id) {
         const result = await api.request<{ items: Product[] }>('/products?limit=50&q=' +
@@ -151,12 +154,14 @@ export function Seller({ base }: { base: string }) {
       <Brand />
       <nav aria-label="Quản lý shop">
         <button aria-current={view === 'overview' ? 'page' : undefined} onClick={() => go('overview')}><House />Tổng quan</button>
-        <button aria-current={view !== 'overview' ? 'page' : undefined} onClick={() => go('list')}><Tag />Sản phẩm</button>
+        <button aria-current={view !== 'overview' && view !== 'orders' ? 'page' : undefined} onClick={() => go('list')}><Tag />Sản phẩm</button>
+        <button aria-current={view === 'orders' ? 'page' : undefined} onClick={() => go('orders')}><Package/>Đơn hàng</button>
       </nav>
       <button className="logout" onClick={logout}><LogOut /><span>Đăng xuất</span></button>
     </aside>
     <main className="workspace">
       <header>
+        {view === 'orders' && <h1>Đơn hàng</h1>}
         {view === 'inventory' && <h1>Sản phẩm</h1>}
         {view === 'editor' && <h1>{editing ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>}
         <button className="account" onClick={() => go('overview')}><span>{shop.name.charAt(0).toUpperCase()}</span>
@@ -172,6 +177,7 @@ export function Seller({ base }: { base: string }) {
           <p className="muted break-all">Mã shop {shop.id}</p>
           <Button className="justify-self-start" onClick={() => go('list')}>Quản lý sản phẩm</Button>
         </section>}
+        {view === 'orders' && <ShopOrders api={api}/>}
         {view === 'list' && <ProductList api={api} edit={edit} inventory={p => {
           history.replaceState(null, '', '/?' + new URLSearchParams({ kho: p.id, sku: p.variants[0].sku }));
           setEditing(p);

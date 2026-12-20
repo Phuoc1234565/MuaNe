@@ -95,7 +95,7 @@ export class PublicCatalog {
   async cartVariants(@Body() body: unknown, @Headers('x-request-id') requestId: string) {
     const { ids } = dto(publicIds, body);
     const { rows } = await this.db.pool.query(
-      `SELECT p.shop_id, p.id AS "productId", p.name, v.name AS variant, v.id AS "variantId",
+      `SELECT p.shop_id, p.id AS "productId", p.name, v.sku, v.name AS variant, v.id AS "variantId",
          coalesce(v.sale_price,v.price)::text AS price,
          (SELECT url FROM product_images WHERE product_id=p.id AND position=0) AS image
        FROM product_variants v JOIN products p ON p.id=v.product_id

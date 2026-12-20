@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ShoppingCart, UserRound, X } from 'lucide-react';
+import { Package, ShoppingCart, UserRound, X } from 'lucide-react';
 import { maxLines, maxQuantity, merge, type CartLine, type CartView } from '@muane/contracts';
 
 class CartConflict extends Error {}
@@ -15,6 +15,8 @@ type Context = {
   base: string; view: CartView; busy: boolean; ready: boolean; account: boolean; error: string; notice: string;
   run: (action: Action, line?: CartLine, credentials?: FormData) => Promise<boolean>;
   signIn: () => void;
+  sessionId: string;
+  request: <T>(path:string, data?:object, key?:string) => Promise<T>;
 };
 const CartContext = createContext<Context | null>(null);
 export const useCart = () => useContext(CartContext)!;
@@ -52,34 +54,37 @@ export function CartProvider({ children, base }: { children: ReactNode; base: st
   const [view, setView] = useState<CartView>(empty);
   const [busy, setBusy] = useState(true);
   const [ready, setReady] = useState(false);
-  const [account, setAccount] = useState(false);
+  const [sessionId, setSessionId] = useState('');
+  const account = Boolean(sessionId);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const session = useRef({ token: '', id: '' });
 
-  async function api(path: string, method = 'GET', data?: object, retry = true): Promise<CartView> {
+  async function api<T=CartView>(path: string, method = 'GET', data?: object, retry = true, key?:string): Promise<T> {
     const auth = path.startsWith('/auth/');
     const res = await fetch(base + path, {
       method, credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(30000),
-      headers: { 'content-type': 'application/json', ...(!auth && { authorization: 'Bearer ' + session.current.token }) },
+      headers: { 'content-type': 'application/json', ...(key && {'Idempotency-Key':key}), ...(!auth && { authorization: 'Bearer ' + session.current.token }) },
       body: JSON.stringify(data)
     });
     if (res.status === 401 && !auth && retry) {
       await api('/auth/refresh', 'POST');
-      return api(path, method, data, false);
+      return api<T>(path, method, data, false,key);
     }
     const body = await res.json().catch(() => null);
     if (res.status === 401 && path === '/auth/refresh') {
       localStorage.removeItem(sessionKey);
       session.current = { token: '', id: '' };
-      setAccount(false);
+      setSessionId('');
       setView(empty);
       throw new Error('Phiên đã hết hạn. Vui lòng đăng nhập lại.');
     }
     if (res.status === 401) throw new Error('Email hoặc mật khẩu chưa đúng.');
     if (res.status === 429) throw new Error('Đăng nhập quá nhiều lần. Hãy thử lại sau một phút.');
     if (res.status === 409) throw new CartConflict(body?.message ?? 'Giỏ hàng đã thay đổi. Hãy tải lại.');
+    if (!res.ok && !auth && !path.startsWith('/cart')) throw new Error(res.status===400 ?
+      'Vui lòng kiểm tra thông tin đã nhập.' : 'Chưa tải được đơn hàng. Vui lòng thử lại.');
     if (!res.ok || !body) throw new Error('Chưa kết nối được với giỏ hàng. Hãy thử lại.');
     if (auth) session.current.token = body.accessToken ?? '';
     return body;
@@ -99,7 +104,7 @@ export function CartProvider({ children, base }: { children: ReactNode; base: st
       session.current = { token: '', id: '' };
     }
     const id = localStorage.getItem(sessionKey);
-    setAccount(Boolean(id));
+    setSessionId(id ?? '');
     let result: CartView;
     let message = '';
     if (id) {
@@ -166,7 +171,14 @@ export function CartProvider({ children, base }: { children: ReactNode; base: st
     return () => window.removeEventListener('storage', changed);
   }, []);
 
-  return <CartContext.Provider value={{ base, view, busy, ready, account, error, notice, run,
+  return <CartContext.Provider value={{ base, view, busy, ready, account, sessionId, error, notice, run,
+    request: async <T,>(path:string,data?:object,key?:string):Promise<T> => await navigator.locks.request('muane-cart',
+      () => {
+        if (!sessionId || sessionId !== localStorage.getItem(sessionKey) || sessionId !== session.current.id) {
+          throw new Error('Tài khoản đã thay đổi. Vui lòng tải lại trang.');
+        }
+        return api<T>(path,data?'POST':'GET',data,true,key);
+      }),
     signIn: () => { setError(''); dialog.current?.showModal(); } }}>
     {children}
     <dialog className="buyer-login" ref={dialog} aria-labelledby="login-title">
@@ -187,6 +199,7 @@ export function CartNav() {
   const { account, view, busy, signIn, run } = useCart();
   const count = view.items.reduce((sum, item) => sum + item.qty, 0);
   return <div className="cart-nav">
+    {account && <a className="my-orders" href="/don-mua" aria-label="Đơn của tôi"><Package size={24}/><span>Đơn mua</span></a>}
     <a href="/gio-hang" aria-label={'Giỏ hàng, ' + count + ' sản phẩm'}><ShoppingCart size={30}/><b>{count}</b></a>
     <button disabled={busy} onClick={account ? () => void run('logout') : signIn}>
       <UserRound size={21}/>{account ? 'Đăng xuất' : 'Đăng nhập'}

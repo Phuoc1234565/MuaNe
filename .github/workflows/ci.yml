@@ -32,5 +32,8 @@ jobs:
       - run: sleep 61
       - run: pnpm integration --meili-outage
       - run: pnpm gd4:check
+      # Use a new login window for the checkout fixtures.
+      - run: sleep 61
+      - run: pnpm gd5:check
       - if: always() && hashFiles('.env') != ''
         run: pnpm infra down

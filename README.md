@@ -1,4 +1,8 @@
-# MuaNè · GĐ4
+# MuaNè · GĐ5
+
+[Đặt hàng nhiều shop, COD và thanh toán Sandbox · Cách chạy, sơ đồ, ảnh và kết quả kiểm thử GĐ5](docs/gd5/README.md)
+
+GĐ5 dùng PostgreSQL, Redis và RabbitMQ local. COD mô phỏng thu theo đơn shop. VNPAY và MoMo mặc định tắt, chỉ dùng môi trường thử nghiệm. Kiểm thử local và mô phỏng đã đạt. Chưa chạy VNPAY Sandbox và MoMo Sandbox thật.
 
 [Giỏ hàng và tồn kho · Chạy thử, sơ đồ, ảnh giao diện và nghiệm thu GĐ4](docs/gd4/README.md)
 
@@ -80,6 +84,7 @@ Mở [trang chủ](http://127.0.0.1:3200) trong Edge. Seed nhỏ `pnpm.cmd seed:
 | identity-service / shop-service | 3001 / 3002 | Xác thực, chủ sở hữu và duyệt shop |
 | catalog-service / search-service | 3003 / 3004 | Dữ liệu gốc, ảnh và tìm kiếm |
 | cart-service / inventory-service | 3005 / 3006 | Giỏ tài khoản, số tồn và giữ hàng nội bộ |
+| order-service / payment-service | 3007 / 3008 | Điều phối checkout, giữ kho, COD, các lần thu và hoàn Sandbox |
 
 Gateway có các API dành cho khách sau đây. Mọi trang dùng URL để lưu trạng thái, render động và gọi API với `no-store`. Chưa dùng ISR vì không có cách thu hồi ngay mọi trang đã lưu khi hàng bị ẩn hoặc shop bị đình chỉ.
 
@@ -195,7 +200,7 @@ pnpm.cmd smoke
 pnpm.cmd integration --meili-outage
 ```
 
-Smoke và integration cần Compose đang chạy và DB đã migrate. Dừng `pnpm.cmd start` trước vì hai lệnh tự mở rồi đóng năm backend. Smoke tạo buyer mới, kiểm tra đăng ký, phân quyền, đăng nhập, JWT, cookie, refresh đồng thời và từ chối token cũ. Dùng `pnpm.cmd smoke --rate-limit` khi chưa đăng nhập trong 60 giây để kiểm tra thêm HTTP 429. Lệnh này dùng hết hạn mức trong cửa sổ hiện tại.
+Smoke và integration cần Compose đang chạy và DB đã migrate. Dừng `pnpm.cmd start` trước vì hai lệnh tự mở rồi đóng các backend. Smoke tạo buyer mới, kiểm tra đăng ký, phân quyền, đăng nhập, JWT, cookie, refresh đồng thời và từ chối token cũ. Dùng `pnpm.cmd smoke --rate-limit` khi chưa đăng nhập trong 60 giây để kiểm tra thêm HTTP 429. Lệnh này dùng hết hạn mức trong cửa sổ hiện tại.
 
 Integration tạo hai shop thử riêng, kiểm tra duyệt lặp, quyền sở hữu, pending/suspended, giá, SKU, ảnh, dữ liệu sau request lỗi và sự kiện thật. GĐ3 kiểm tra tìm tiếng Việt, lọc, sort, phân trang, phát lặp sự kiện tạo sau khi sửa hoặc ẩn, kiểm tra shop bị đình chỉ khi chỉ mục cũ và chạy lại reindex. Cờ `--meili-outage` dừng riêng Meilisearch, kiểm tra HTTP 503, chi tiết qua Catalog, retry và hàng đợi lỗi, bật lại rồi reindex. Cờ GĐ2 `--outage` kiểm tra riêng sự cố RabbitMQ và khôi phục cùng event ID. Chỉ chạy trên môi trường dev. Dữ liệu thử được giữ lại, hai sản phẩm kiểm thử được ẩn khi hoàn tất.
 
